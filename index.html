@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>אנימציה בהזמנה</title>
-<meta name="claude:search" content="דף שירות בעברית לסרטוני אנימציה בהזמנה לעסקים, ליוצרים ולמתנות, לטיקטוק, לאינסטגרם, ליוטיוב ולכל רשת. בראשו סרטון דוגמה בתוך טלפון על רקע קרניים כחולות מסתובבות, ואחריו מחירים לסרטון קצר וארוך, לשלושה סרטונים ולסדרה, מדריך לעשות לבד, שלבי עבודה בסגנון סטוריבורד, שאלות נפוצות ומייל ליצירת קשר. כחול כהה וצהוב, בסגנון סדרת אנימציה מצוירת.">
+<meta name="claude:search" content="דף שירות בעברית לסרטוני אנימציה בהזמנה לעסקים, ליוצרים ולמתנות, לטיקטוק, לאינסטגרם, ליוטיוב ולכל רשת. בראשו סרטון דוגמה בתוך טלפון על רקע קרניים כחולות מסתובבות, ואחריו מחירים לסרטון קצר וארוך, לשלושה סרטונים ולסדרה, מדריך לעשות לבד, שלבי עבודה בסגנון סטוריבורד, שאלות נפוצות ומייל ליצירת קשר, ובפינה כפתור לתפריט נגישות. כחול כהה וצהוב, בסגנון סדרת אנימציה מצוירת.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B1540">
 <meta name="description" content="סרטוני אנימציה קצרים בהזמנה אישית: לעסקים, ליוצרים ולמתנות. לטיקטוק, לאינסטגרם, ליוטיוב ולכל רשת. החל מ־15 ₪ לסרטון.">
@@ -34,7 +34,7 @@
 --display:"Secular One","Arial Hebrew",Arial,sans-serif;--body:"Assistant","Arial Hebrew",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--navy);color:var(--paper);font:400 18px/1.6 var(--body);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--navy);color:var(--paper);font:400 1.125rem/1.6 var(--body);-webkit-text-size-adjust:100%;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0}
 ol,ul{padding:0;list-style:none}
 p,dd{text-wrap:pretty}
@@ -54,15 +54,17 @@ section{scroll-margin-top:72px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid var(--line)}
+.top{container-type:inline-size;position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:24px;min-height:66px}
-.mark{font:400 1.45rem var(--display);text-decoration:none;white-space:nowrap}
+.mark{font:400 1.45rem var(--display);text-decoration:none}
 .mark i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sun);margin-inline-start:8px}
 .nav{display:none;gap:24px;margin-inline-start:auto;font-weight:700;font-size:1rem}
 .nav a{text-decoration:none;color:var(--mist)}
 .nav a:hover{color:var(--paper)}
-.btn.small{min-height:44px;padding:0 18px;font-size:.95rem;margin-inline-start:auto}
+.btn.small{flex:none;min-height:44px;padding:0 18px;font-size:.95rem;white-space:nowrap;margin-inline-start:auto}
 @media (min-width:760px){.nav{display:flex}.nav+.btn.small{margin-inline-start:0}}
+/* with enlarged text (accessibility menu) the links only show when they still fit */
+@container (max-width:47.49rem){.nav{display:none}.nav+.btn.small{margin-inline-start:auto}}
 
 .hero{position:relative;padding:28px 0 64px;overflow:clip}
 .hero-grid{display:grid;gap:28px;grid-template-areas:"title" "pic" "body"}
@@ -73,10 +75,14 @@ section{scroll-margin-top:72px}
 .sparks{position:absolute;z-index:-1;top:0;left:50%;width:420px;height:600px;margin-left:-210px;max-width:none}
 .phone{position:relative;width:var(--pw);aspect-ratio:9/16;padding:8px;border-radius:38px;background:#050A24;box-shadow:0 0 0 2px #2C3A8C,0 20px 34px -20px rgba(0,0,0,.8)}
 .phone video{display:block;width:100%;height:100%;object-fit:cover;border-radius:30px;background:var(--navy);cursor:pointer}
-.stamp{position:absolute;top:46px;right:calc(50% + var(--pw) / 2 - 34px);transform:rotate(-6deg);padding:4px 12px;border:2px solid var(--red);border-radius:8px;background:var(--paper);color:#C2271A;font:400 1rem var(--display)}
+.vbtn{position:absolute;bottom:20px;right:20px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid rgba(245,246,251,.9);border-radius:50%;background:rgba(5,10,36,.75);color:#F5F6FB;cursor:pointer}
+.vbtn svg{width:18px;height:18px;fill:currentColor}
+.vbtn .i-play,.vbtn.paused .i-pause{display:none}
+.vbtn.paused .i-play{display:inline}
+.stamp{position:absolute;top:46px;right:calc(50% + var(--pw) / 2 - 34px);transform:rotate(-6deg);padding:4px 12px;border:2px solid var(--red);border-radius:8px;background:var(--paper);color:#C2271A;font:400 16px var(--display)}
 .hud{position:absolute;display:grid;justify-items:center;padding:7px 12px 8px;border-radius:14px;background:#141C3F;border:2px solid #2C3A7A;line-height:1.15;text-align:center}
-.hud small{font:700 .8rem var(--body)}
-.hud b{font:400 1.25rem var(--display);color:var(--sun);white-space:nowrap}
+.hud small{font:700 13px var(--body)}
+.hud b{font:400 20px var(--display);color:var(--sun);white-space:nowrap}
 .hud.a{top:34%;left:calc(50% + var(--pw) / 2 - 56px)}
 .hud.b{top:62%;right:calc(50% + var(--pw) / 2 - 56px)}
 .hud.b b{color:var(--green)}
@@ -89,7 +95,7 @@ section{scroll-margin-top:72px}
 .fits{margin:28px 0 10px;font-weight:700;font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips li{padding:5px 14px;border-radius:999px;background:var(--navy3);border:1px solid #2F3F8F;font-weight:700;font-size:.95rem}
-@media (min-width:880px){.hero{padding:56px 0 96px}.hero-grid{grid-template-columns:1.05fr .95fr;grid-template-areas:"title pic" "body pic";column-gap:56px;row-gap:24px;align-items:end}.hero-body{align-self:start}.hud{padding:8px 14px 9px}.hud b{font-size:1.45rem}}
+@media (min-width:880px){.hero{padding:56px 0 96px}.hero-grid{grid-template-columns:1.05fr .95fr;grid-template-areas:"title pic" "body pic";column-gap:56px;row-gap:24px;align-items:end}.hero-body{align-self:start}.hud{padding:8px 14px 9px}.hud b{font-size:23px}}
 
 .perks{background:var(--sun);color:var(--ink)}
 .perk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding-top:22px;padding-bottom:22px}
@@ -119,7 +125,7 @@ section{scroll-margin-top:72px}
 .plan.best{border:2px solid var(--sun)}
 .len{padding:3px 12px;border-radius:10px;background:#141C3F;border:1px solid #2C3A7A;color:var(--green);font-weight:800;font-size:.9rem;margin-bottom:12px}
 .plan h3{font-size:1.55rem}
-.price{margin:10px 0 8px;color:var(--sun);font:400 clamp(2.4rem,6vw,3rem)/1 var(--display);white-space:nowrap}
+.price{margin:10px 0 8px;color:var(--sun);font:400 clamp(2.4rem,6vw,3rem)/1 var(--display)}
 .desc{color:var(--mist);margin-bottom:20px}
 .plan .order{margin-top:auto;min-height:46px;padding:0 22px;font-size:1rem}
 .badge{position:absolute;top:-14px;inset-inline-start:22px;padding:3px 12px;border-radius:999px;background:var(--sun);color:#1A1400;font-weight:800;font-size:.85rem}
@@ -136,7 +142,7 @@ section{scroll-margin-top:72px}
 .board li{padding:14px 14px 22px;border-radius:18px;background:var(--paper);color:var(--ink)}
 .frame{position:relative;aspect-ratio:16/9;display:grid;place-items:center;margin-bottom:16px;border-radius:10px;border:2px solid var(--ink);background:#E3E8F8}
 .frame svg{width:80%;height:auto;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.scene{position:absolute;top:8px;inset-inline-start:8px;padding:1px 9px;border-radius:6px;background:var(--red);color:#fff;font:400 .85rem var(--display)}
+.scene{position:absolute;top:8px;inset-inline-start:8px;padding:1px 9px;border-radius:6px;background:#C62F28;color:#fff;font:400 .85rem var(--display)}
 .board h3{font-size:1.4rem;margin:0 6px 6px}
 .board p{color:#3A4472;margin:0 6px}
 
@@ -158,8 +164,11 @@ section{scroll-margin-top:72px}
 .foot .mark{color:var(--paper);font-size:1.25rem}
 .foot .links{display:flex;flex-wrap:wrap;gap:8px 22px}
 </style>
+<link rel="stylesheet" href="a11y.css">
+<script src="a11y.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="-10 -10 20 20"><path d="M0-10C1.4-2.4 2.4-1.4 10 0 2.4 1.4 1.4 2.4 0 10-1.4 2.4-2.4 1.4-10 0-2.4-1.4-1.4-2.4 0-10z"/></symbol></svg>
 
@@ -171,7 +180,7 @@ section{scroll-margin-top:72px}
 </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
 
 <section class="hero">
 <div class="wrap hero-grid">
@@ -184,11 +193,12 @@ section{scroll-margin-top:72px}
 </svg>
 <div class="phone">
 <video id="sample" src="sample.mp4" poster="poster.jpg" muted autoplay loop playsinline preload="auto" aria-label="קטעים מסדרת אנימציה בטיקטוק">אי אפשר להציג את הסרטון בדפדפן הזה.</video>
+<button class="vbtn" id="vbtn" type="button" aria-label="עצירת הסרטון"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/><path class="i-play" d="M8 4.5l12 7.5-12 7.5z"/></svg></button>
 </div>
 <span class="stamp">דוגמה</span>
 <p class="hud a"><small>החל מ</small><b>15 ₪</b></p>
 <p class="hud b"><small>מוכן תוך</small><b>כמה ימים</b></p>
-<figcaption>קטעים מתוך "עומר | 30 יום להיות ספר", סדרת אנימציה בטיקטוק שמתפרסמת בפרקים. בסוף כל פרק הצופים בוחרים בין שתי אפשרויות בתגובות, והבחירה קובעת מה יקרה בהמשך.<a class="tt" href="https://www.tiktok.com/@.3010150" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>לצפייה בסדרה בטיקטוק</a></figcaption>
+<figcaption>קטעים מתוך "עומר | 30 יום להיות ספר", סדרת אנימציה בטיקטוק שמתפרסמת בפרקים. בסוף כל פרק הצופים בוחרים בין שתי אפשרויות בתגובות, והבחירה קובעת מה יקרה בהמשך.<a class="tt" href="https://www.tiktok.com/@.3010150" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>לצפייה בסדרה בטיקטוק<span class="sr-only"> (נפתח בחלון חדש)</span></a></figcaption>
 </figure>
 <div class="hero-body">
 <p class="lead">לעסק, לערוץ או למתנה. דמות, סיפור קצר וסוף שמפתיע, מוכן לפרסום ברשתות או לשליחה בוואטסאפ.</p>
@@ -206,7 +216,7 @@ section{scroll-margin-top:72px}
 <ul class="wrap perk-list">
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5v5h-5"/></svg>תיקון אחד כלול במחיר</li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>מוכן תוך כמה ימים</li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>קריינות וכתוביות בעברית</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 9.5H17l-4.5-4v13l4.5-4h3.5z"/><path d="M9 9a4.2 4.2 0 0 0 0 6"/><path d="M6 6.5a8 8 0 0 0 0 11"/></svg>כולל סאונד, קריינות וכתוביות</li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 18h4"/><path d="M9.6 10.8l1.8 1.8 3.2-3.6"/></svg>אפשר לשלם בביט</li>
 </ul>
 </section>
@@ -240,7 +250,7 @@ section{scroll-margin-top:72px}
 <ul class="what">
 <li><span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/></svg></span><div><h3>דמות בשבילך</h3><p>דמות מצוירת שנבנית לפי מה שתספרו לי: העסק, הערוץ או מי שמקבל את המתנה.</p></div></li>
 <li><span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><circle cx="9" cy="10.5" r=".7" fill="currentColor"/><circle cx="12" cy="10.5" r=".7" fill="currentColor"/><circle cx="15" cy="10.5" r=".7" fill="currentColor"/></svg></span><div><h3>סיפור שמחזיק עד הסוף</h3><p>פתיחה שתופסת, רגע מתח וסוף שמפתיע, כדי שיצפו עד הסוף וירצו לראות עוד.</p></div></li>
-<li><span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><h3>סרטון מוכן</h3><p>אנכי 9:16, עד דקה או 2 עד 2.5 דקות, עם כתוביות וקריינות בעברית בקול דיגיטלי. מתאים לטיקטוק, לאינסטגרם, ליוטיוב (שורטס), לפייסבוק ולשליחה בוואטסאפ.</p></div></li>
+<li><span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><h3>סרטון מוכן</h3><p>אנכי 9:16, עד דקה או 2 עד 2.5 דקות, כולל סאונד, כתוביות וקריינות בעברית בקול דיגיטלי. מתאים לטיקטוק, לאינסטגרם, ליוטיוב (שורטס), לפייסבוק ולשליחה בוואטסאפ.</p></div></li>
 </ul>
 </div>
 </section>
@@ -252,29 +262,29 @@ section{scroll-margin-top:72px}
 <article class="plan">
 <p class="len">עד דקה</p>
 <h3>סרטון קצר</h3>
-<p class="price">15 עד 25 ₪</p>
-<p class="desc">דמות, תסריט, כתוביות וקריינות.</p>
-<a class="btn ghost order" href="#contact" data-plan="סרטון קצר (עד דקה)">להזמנה</a>
+<p class="price">15 עד 25&nbsp;₪</p>
+<p class="desc">דמות, תסריט, סאונד, כתוביות וקריינות.</p>
+<a class="btn ghost order" href="#contact" data-plan="סרטון קצר (עד דקה)" aria-label="להזמנה: סרטון קצר">להזמנה</a>
 </article>
 <article class="plan">
 <p class="len">2 עד 2.5 דקות</p>
 <h3>סרטון ארוך</h3>
-<p class="price">35 ₪</p>
-<p class="desc">דמות, תסריט, כתוביות וקריינות, עם יותר זמן לסיפור.</p>
-<a class="btn ghost order" href="#contact" data-plan="סרטון ארוך (2 עד 2.5 דקות)">להזמנה</a>
+<p class="price">35&nbsp;₪</p>
+<p class="desc">דמות, תסריט, סאונד, כתוביות וקריינות, עם יותר זמן לסיפור.</p>
+<a class="btn ghost order" href="#contact" data-plan="סרטון ארוך (2 עד 2.5 דקות)" aria-label="להזמנה: סרטון ארוך">להזמנה</a>
 </article>
 <article class="plan best">
 <span class="badge">סיפור בהמשכים</span>
 <h3>שלושה סרטונים</h3>
-<p class="price">60 ₪</p>
+<p class="price">60&nbsp;₪</p>
 <p class="desc">סיפור שמתפתח מסרטון לסרטון, עם סוף מתח בכל אחד.</p>
-<a class="btn order" href="#contact" data-plan="שלושה סרטונים">להזמנה</a>
+<a class="btn order" href="#contact" data-plan="שלושה סרטונים" aria-label="להזמנה: שלושה סרטונים">להזמנה</a>
 </article>
 <article class="plan">
 <h3>סדרה שלמה</h3>
-<p class="price">220 ₪</p>
+<p class="price">220&nbsp;₪</p>
 <p class="desc">דמויות ופרקים שממשיכים זה את זה, בהתאמה אישית.</p>
-<a class="btn ghost order" href="#contact" data-plan="סדרה שלמה">להזמנה</a>
+<a class="btn ghost order" href="#contact" data-plan="סדרה שלמה" aria-label="להזמנה: סדרה שלמה">להזמנה</a>
 </article>
 </div>
 <article class="plan guide">
@@ -283,10 +293,10 @@ section{scroll-margin-top:72px}
 <p class="desc">מדריך מלא שמלמד איך לעשות סרטוני אנימציה כמו אלה.</p>
 <p class="small">כדי לעבוד לפי המדריך מומלץ מנוי לאפליקציה (בתשלום נפרד).</p>
 </div>
-<p class="price">30 ₪</p>
+<p class="price">30&nbsp;₪</p>
 <a class="btn ghost order" href="#contact" data-plan="המדריך המלא">להזמנת המדריך</a>
 </article>
-<p class="note">תיקון אחד לכל סרטון כלול במחיר. אפשר לשלם בביט.</p>
+<p class="note">כל הסרטונים כוללים סאונד. תיקון אחד לכל סרטון כלול במחיר. אפשר לשלם בביט.</p>
 </div>
 </section>
 
@@ -350,7 +360,7 @@ section{scroll-margin-top:72px}
 <div class="wrap foot">
 <a class="mark" href="#top">אנימציה בהזמנה<i aria-hidden="true"></i></a>
 <p>סרטוני אנימציה לטיקטוק, לאינסטגרם, ליוטיוב ולכל רשת.</p>
-<p class="links"><a href="https://www.tiktok.com/@.3010150" target="_blank" rel="noopener">הסדרה בטיקטוק</a><a href="mailto:omerhsapr@gmail.com" dir="ltr">omerhsapr@gmail.com</a></p>
+<p class="links"><a href="https://www.tiktok.com/@.3010150" target="_blank" rel="noopener">הסדרה בטיקטוק<span class="sr-only"> (נפתח בחלון חדש)</span></a><a href="mailto:omerhsapr@gmail.com" dir="ltr">omerhsapr@gmail.com</a><a href="accessibility.html">הצהרת נגישות</a></p>
 </div>
 </footer>
 
@@ -373,15 +383,26 @@ section{scroll-margin-top:72px}
     try { navigator.clipboard.writeText(addr).then(() => done(true), () => done(false)); } catch (e) { done(false); }
   });
   const v = document.getElementById('sample');
+  const vb = document.getElementById('vbtn');
   if (v) {
     v.muted = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      v.removeAttribute('autoplay'); v.pause(); v.setAttribute('controls', '');
-    } else {
-      v.addEventListener('click', () => {
-        if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { v.pause(); }
-      });
-    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = () => document.documentElement.classList.contains('a11y-still');
+    let userPaused = false;
+    const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const sync = () => {
+      if (!vb) return;
+      vb.classList.toggle('paused', v.paused);
+      vb.setAttribute('aria-label', v.paused ? 'הפעלת הסרטון' : 'עצירת הסרטון');
+    };
+    if (reduce || still()) { v.removeAttribute('autoplay'); v.pause(); }
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    sync();
+    const toggle = () => { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } };
+    v.addEventListener('click', toggle);
+    if (vb) vb.addEventListener('click', toggle);
+    document.addEventListener('a11y:change', () => { if (still()) v.pause(); else if (!reduce && !userPaused) play(); });
   }
 }
 </script>
