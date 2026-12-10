@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>אנימציה בהזמנה</title>
-<meta name="claude:search" content="דף שירות בעברית לסרטוני אנימציה בהזמנה לעסקים, ליוצרים ולמתנות, לטיקטוק, לאינסטגרם, ליוטיוב ולכל רשת. בראשו סרטון דוגמה בתוך טלפון על רקע קרניים כחולות מסתובבות, ואחריו מחירים לסרטון אחד, לשלושה סרטונים ולסדרה, מדריך לעשות לבד, שלבי עבודה בסגנון סטוריבורד, שאלות נפוצות ומייל ליצירת קשר, ובפינה כפתור לתפריט נגישות. כחול כהה וצהוב, בסגנון סדרת אנימציה מצוירת.">
+<meta name="claude:search" content="דף שירות בעברית לסרטוני אנימציה בהזמנה לעסקים, ליוצרים ולמתנות, לטיקטוק, לאינסטגרם, ליוטיוב ולכל רשת. בראשו סרטון דוגמה בתוך טלפון על רקע קרניים כחולות מסתובבות, ואחריו מחירים לסרטון אחד, לשלושה סרטונים ולסדרה, מדריך לעשות לבד, שלבי עבודה בסגנון סטוריבורד, שאלות נפוצות ויצירת קשר במייל: כפתורי ההזמנה פותחים חלון עם הודעה מוכנה לשליחה או להעתקה. בפינה כפתור לתפריט נגישות. כחול כהה וצהוב, בסגנון סדרת אנימציה מצוירת.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B1540">
 <meta name="description" content="סרטוני אנימציה קצרים בהזמנה אישית: לעסקים, ליוצרים ולמתנות. לטיקטוק, לאינסטגרם, ליוטיוב ולכל רשת. החל מ־15 ₪ לסרטון.">
@@ -163,6 +163,23 @@ section{scroll-margin-top:72px}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-top:28px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--mist);font-size:.95rem}
 .foot .mark{color:var(--paper);font-size:1.25rem}
 .foot .links{display:flex;flex-wrap:wrap;gap:8px 22px}
+.sheet{width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:24px 22px 20px;border:0;border-radius:22px;background:var(--navy2);color:var(--paper);box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:rgba(5,10,36,.78)}
+html:has(.sheet[open]){overflow:hidden}
+.sheet [hidden]{display:none!important}
+.sheet h2{font-size:clamp(1.6rem,6vw,2.1rem);margin-bottom:8px;padding-inline-end:48px}
+.sheet-x{position:absolute;top:12px;inset-inline-end:12px}
+.sheet-x button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--paper);cursor:pointer}
+.sheet-x button:hover{background:rgba(245,246,251,.1)}
+.sheet textarea{display:block;width:100%;min-height:9.6em;margin-top:14px;padding:12px 14px;border:2px solid #5D6EC4;border-radius:14px;background:var(--navy);color:var(--paper);font:inherit;font-size:1rem;line-height:1.5;resize:vertical}
+.sheet textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sheet-to{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:12px 0 16px;color:var(--mist)}
+.sheet-to b{color:var(--paper);font-weight:700;overflow-wrap:anywhere}
+.pill{min-height:44px;padding:0 16px;border:2px solid #5D6EC4;border-radius:999px;background:transparent;color:var(--paper);font:700 .95rem var(--body);cursor:pointer}
+.pill:hover{border-color:var(--paper)}
+.sheet-app{margin-top:16px;padding:12px 14px;border:2px solid rgba(255,210,63,.55);border-radius:14px;background:rgba(255,210,63,.1);font-size:1rem}
+.sheet .cta .btn{flex:1 1 auto}
+.sheet .status{margin-top:10px}
 </style>
 <link rel="stylesheet" href="a11y.css">
 <script src="a11y.js"></script>
@@ -338,7 +355,7 @@ section{scroll-margin-top:72px}
 <div>
 <p class="mail"><span dir="ltr" id="addr">omer.hasapar@gmail.com</span></p>
 <div class="cta">
-<a class="btn" id="mailto" href="mailto:omer.hasapar@gmail.com">פתחו מייל</a>
+<a class="btn" id="mailto" href="mailto:omer.hasapar@gmail.com">שליחת הודעה</a>
 <button class="btn ghost" id="copy" type="button">העתקת הכתובת</button>
 </div>
 <p class="status" id="status" role="status"></p>
@@ -357,24 +374,108 @@ section{scroll-margin-top:72px}
 </div>
 </footer>
 
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+<form class="sheet-x" method="dialog"><button type="submit" aria-label="סגירה"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></form>
+<h2 id="sheet-title">כתבו לי</h2>
+<p id="sheet-lead">ההודעה כבר מוכנה. השלימו בה את הפרטים ושלחו לי.</p>
+<label class="sr-only" for="sheet-msg">ההודעה</label>
+<textarea id="sheet-msg" rows="7" aria-describedby="sheet-lead"></textarea>
+<p class="sheet-to">למייל: <b dir="ltr">omer.hasapar@gmail.com</b> <button class="pill" id="sheet-addr" type="button">העתקה<span class="sr-only"> של כתובת המייל</span></button></p>
+<div class="cta">
+<a class="btn" id="sheet-mail" href="mailto:omer.hasapar@gmail.com">פתיחת המייל</a>
+<button class="btn ghost" id="sheet-copy" type="button">העתקת ההודעה</button>
+</div>
+<p class="sheet-app" id="sheet-app" hidden>האתר פתוח בתוך אפליקציה (כמו טיקטוק) שלא יכולה לפתוח מייל. העתיקו את ההודעה ושלחו אותה לכתובת שלמעלה, או פתחו את האתר בדפדפן דרך שלוש הנקודות בפינה.</p>
+<p class="status" id="sheet-status" role="status"></p>
+</dialog>
+
 <script>
 {
   const addr = 'omer.hasapar@gmail.com';
   const mail = (subject, body) => 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   const ask = '\n\nבשביל מי הסרטון (עסק, ערוץ או מתנה):\nבאיזה אורך (עד דקה או עד 2.5 דקות):\nמה הייתם רוצים שיקרה בו:\n';
+  const subj = plan => plan ? 'הזמנה: ' + plan : 'סרטון אנימציה';
+  const text = plan => plan ? 'שלום,\nאשמח להזמין: ' + plan + '.' + (plan.includes('מדריך') ? '\n' : ask) : 'שלום,\nאשמח לשמוע על סרטון אנימציה.' + ask;
+  /* Apps like TikTok and Instagram open the site in their own browser, which can't open a mail app */
+  const ua = navigator.userAgent;
+  const inApp = /musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Pinterest|MicroMessenger|Line\//i.test(ua)
+    || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua) && !navigator.standalone)
+    || /; wv\)/.test(ua);
   const main = document.getElementById('mailto');
-  if (main) main.href = mail('סרטון אנימציה', 'שלום,\nאשמח לשמוע על סרטון אנימציה.' + ask);
-  document.querySelectorAll('.order').forEach(a => {
-    const plan = a.dataset.plan || '';
-    const guide = plan.includes('מדריך');
-    a.href = mail('הזמנה: ' + plan, 'שלום,\nאשמח להזמין: ' + plan + '.' + (guide ? '\n' : ask));
-  });
+  if (main) main.href = mail(subj(''), text(''));
+  document.querySelectorAll('.order').forEach(a => { a.href = mail(subj(a.dataset.plan || ''), text(a.dataset.plan || '')); });
+  const copyText = (value, holder) => {
+    const old = () => {
+      const back = document.activeElement;
+      const t = document.createElement('textarea');
+      t.value = value;
+      t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+      holder.appendChild(t);
+      t.focus();
+      t.select();
+      t.setSelectionRange(0, value.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove();
+      if (back && back.focus) back.focus({ preventScroll: true });
+      return ok;
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(value).then(() => true, old);
+    } catch (e) {}
+    return Promise.resolve(old());
+  };
   const st = document.getElementById('status');
   const copy = document.getElementById('copy');
   if (copy) copy.addEventListener('click', () => {
-    const done = ok => { st.textContent = ok ? 'הכתובת הועתקה.' : 'ההעתקה נכשלה. סמנו את הכתובת והעתיקו ידנית.'; };
-    try { navigator.clipboard.writeText(addr).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+    copyText(addr, document.body).then(ok => { st.textContent = ok ? 'הכתובת הועתקה.' : 'ההעתקה לא הצליחה. סמנו את הכתובת והעתיקו אותה.'; });
   });
+  const sheet = document.getElementById('sheet');
+  if (sheet && typeof sheet.showModal === 'function') {
+    const title = document.getElementById('sheet-title');
+    const msg = document.getElementById('sheet-msg');
+    const go = document.getElementById('sheet-mail');
+    const cp = document.getElementById('sheet-copy');
+    const ss = document.getElementById('sheet-status');
+    let plan = '';
+    let opener = null;
+    const sync = () => { go.href = mail(subj(plan), msg.value); };
+    const fit = () => { msg.style.height = 'auto'; msg.style.height = (msg.scrollHeight + msg.offsetHeight - msg.clientHeight) + 'px'; };
+    if (inApp) {
+      document.getElementById('sheet-app').hidden = false;
+      go.hidden = true;
+      cp.classList.remove('ghost');
+    }
+    msg.addEventListener('input', () => { sync(); fit(); });
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (!a || sheet.contains(a)) return;
+      e.preventDefault();
+      plan = a.classList.contains('order') ? (a.dataset.plan || '') : '';
+      opener = a;
+      title.textContent = plan ? 'הזמנה: ' + plan : 'כתבו לי';
+      msg.value = text(plan);
+      sync();
+      ss.textContent = '';
+      sheet.showModal();
+      fit();
+      sheet.scrollTop = 0;
+    });
+    sheet.addEventListener('close', () => { if (opener && opener.isConnected) opener.focus({ preventScroll: true }); });
+    sheet.addEventListener('click', e => {
+      if (e.target !== sheet) return;
+      const r = sheet.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+    });
+    go.addEventListener('click', () => { ss.textContent = 'אם המייל לא נפתח, העתיקו את ההודעה ושלחו אותה לכתובת שלמעלה.'; });
+    cp.addEventListener('click', () => {
+      copyText(msg.value, sheet).then(ok => { ss.textContent = ok ? 'ההודעה הועתקה. הדביקו אותה במייל לכתובת שלמעלה.' : 'ההעתקה לא הצליחה. סמנו את ההודעה והעתיקו אותה.'; });
+    });
+    document.getElementById('sheet-addr').addEventListener('click', () => {
+      copyText(addr, sheet).then(ok => { ss.textContent = ok ? 'כתובת המייל הועתקה.' : 'ההעתקה לא הצליחה. סמנו את הכתובת והעתיקו אותה.'; });
+    });
+  }
   const v = document.getElementById('sample');
   const vb = document.getElementById('vbtn');
   if (v) {
