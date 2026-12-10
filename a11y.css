@@ -48,8 +48,8 @@ html.a11y-contrast .btn.ghost{border-color:#fff}
 html.a11y-contrast .phone{box-shadow:0 0 0 2px #fff}
 html.a11y-contrast .board p{color:#000}
 html.a11y-contrast .sheet{background:#000;border:2px solid #fff}
-html.a11y-contrast .sheet :is(textarea,.pill){background:#000;border-color:#fff}
-html.a11y-contrast .sheet-app{background:#000;border-color:var(--sun)}
+html.a11y-contrast .sheet :is(textarea,input,.pill){background:#000;border-color:#fff}
+html.a11y-contrast .sheet [aria-invalid=true]{border-color:var(--sun);border-style:dashed}
 html.a11y-contrast :is(.top,main,footer) a:not(.btn,.tt){color:var(--sun)}
 
 /* highlighted links: every link underlined, text links marked in yellow */
