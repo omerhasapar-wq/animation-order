@@ -271,6 +271,23 @@ section.block{padding:64px 0}
 .mine{margin-top:12px;padding:12px 16px;border-radius:16px;background:rgba(198,255,61,.1);font-weight:700}
 .mine a{color:var(--lime);font-weight:800}
 
+/* first-visit welcome */
+.welcome{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(10,7,36,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto}
+.welcome[hidden]{display:none}
+.wbox{position:relative;width:min(780px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:32px;background:linear-gradient(160deg,#2B2290,#1C1652);box-shadow:inset 0 0 0 2px var(--line),0 30px 80px rgba(0,0,0,.5);padding:22px 24px 26px;animation:zoomin .6s cubic-bezier(.3,1.4,.5,1) both}
+.whead{display:flex;align-items:center;gap:14px}
+.whead svg{flex:none;width:120px;height:120px}
+.whead h2{font-size:clamp(1.6rem,4.4vw,2.4rem)}
+.whead p{margin:4px 0 0;color:var(--muted);font-weight:600}
+.wbox .quiz{background:none;box-shadow:none;padding:12px 0 0;min-height:0}
+.wstart{display:grid;gap:14px;justify-items:start;padding-top:12px}
+.wstart ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-weight:700}
+.wstart li{display:flex;gap:10px;align-items:center}
+.wstart li span{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--card2)}
+.hello{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;padding:10px 12px 10px 16px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px var(--line);font-weight:800}
+.hello[hidden]{display:none}
+.hello .btn{padding:8px 14px;font-size:.95rem}
+@media (max-width:600px){.whead svg{width:84px;height:84px}.wbox{padding:16px 16px 20px}}
 /* rig */
 .rig .limb{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rig .far{filter:brightness(.78)}
@@ -295,7 +312,7 @@ footer h3{color:var(--ink)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,140%);z-index:70;background:#fff;color:var(--bg);font-weight:800;padding:12px 20px;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px);text-align:center}
 .toast:empty{display:none}
 .toast{visibility:hidden}.toast.show{visibility:visible;transform:translate(-50%,0)}
-.confetti{position:fixed;top:-20px;z-index:80;width:10px;height:16px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
+.confetti{position:fixed;top:-20px;z-index:100;width:10px;height:16px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1)}
@@ -328,6 +345,7 @@ footer h3{color:var(--ink)}
     <div>
       <h1>להיות <b>חזקים</b>,<br>לאכול <b>טעים</b></h1>
       <p class="lead">בונים צלחת, סופרים כוסות מים ומתאמנים בסלון עם ג׳ט, המאמן המצויר שמראה כל תרגיל.</p>
+      <p class="hello" id="hello" hidden></p>
       <p class="age-q" id="age-q">בן או בת כמה את/ה?</p>
       <div class="ages" role="group" aria-labelledby="age-q">
         <button type="button" data-age="young" data-label="6–9"><span dir="ltr">6–9</span><small>מתחילים</small></button>
@@ -546,6 +564,13 @@ footer h3{color:var(--ink)}
   </div>
 </section>
 </main>
+
+<div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="w-title">
+  <div class="wbox">
+    <div class="whead"><svg id="w-rig" viewBox="40 60 220 225" aria-hidden="true"></svg><div><h2 id="w-title">היי, אני ג׳ט! 👋</h2><p id="w-sub">בואו נכיר, ואתאים לך את האתר.</p></div></div>
+    <div id="wslot"></div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -1362,19 +1387,23 @@ function planList(pl) {
 }
 function planMinutes(pl) { return Math.round(planList(pl).reduce((t, x) => t + x.work + x.rest, 0) / 60); }
 
+const AGEQ = { e: '🎂', q: 'בן או בת כמה את/ה?', a: ['6 עד 9', '10 עד 13', '14 עד 18'], ages: ['young', 'mid', 'teen'] };
+let inWelcome = false;
 function renderQuiz() {
   const box = $('#quizbox');
-  if (qs.i >= QUIZ.length || (me.level && qs.i < 0)) return renderResult();
-  const Q = QUIZ[qs.i];
-  box.innerHTML = `<div class="qtop"><span class="qnum">שאלה ${qs.i + 1} מתוך ${QUIZ.length}</span><div class="qbar"><i style="width:${qs.i / QUIZ.length * 100}%"></i></div></div>
+  if (qs.i >= QUIZ.length) return renderResult();
+  if (qs.i < 0 && !inWelcome) qs.i = 0;
+  const Q = qs.i < 0 ? AGEQ : QUIZ[qs.i];
+  const off = inWelcome ? 1 : 0, total = QUIZ.length + off, at = qs.i + off;
+  box.innerHTML = `<div class="qtop"><span class="qnum">שאלה ${at + 1} מתוך ${total}</span><div class="qbar"><i style="width:${at / total * 100}%"></i></div></div>
     <div class="qq" key="${qs.i}"><span class="big-emoji" aria-hidden="true">${Q.e}</span><h3>${Q.q}</h3>
     <div class="answers">${Q.a.map((a, j) => `<button type="button" data-j="${j}"><span class="dot">${'אבגד'[j]}</span>${a}</button>`).join('')}</div>
-    ${qs.i > 0 ? '<button class="qback" type="button" id="qback">→ לשאלה הקודמת</button>' : ''}</div>`;
-  requestAnimationFrame(() => { const bar = box.querySelector('.qbar i'); if (bar) bar.style.width = ((qs.i + .5) / QUIZ.length * 100) + '%'; });
+    ${at > 0 ? '<button class="qback" type="button" id="qback">→ לשאלה הקודמת</button>' : ''}</div>`;
+  requestAnimationFrame(() => { const bar = box.querySelector('.qbar i'); if (bar) bar.style.width = ((at + .5) / total * 100) + '%'; });
   box.querySelectorAll('.answers button').forEach(b => b.addEventListener('click', () => {
     b.classList.add('picked'); beep(500 + qs.i * 90, .08);
     box.querySelectorAll('.answers button').forEach(x => x.disabled = true);
-    qs.answers[qs.i] = +b.dataset.j;
+    if (qs.i < 0) setAge(AGEQ.ages[+b.dataset.j]); else qs.answers[qs.i] = +b.dataset.j;
     setTimeout(() => { qs.i++; if (qs.i >= QUIZ.length) finishQuiz(); else renderQuiz(); }, reduce ? 0 : 380);
   }));
   const back = $('#qback'); if (back) back.addEventListener('click', () => { qs.i--; renderQuiz(); });
@@ -1408,17 +1437,57 @@ function renderResult(fresh) {
       </div>
       <p class="hint">${pl.work} שניות לכל תרגיל, ${pl.rest} שניות מנוחה · בערך ${planMinutes(pl)} דקות</p>
       <div class="row-btns" style="justify-content:flex-start">
-        <button class="btn" type="button" id="q-go">▶ יוצאים לאימון שלי</button>
+        ${inWelcome ? '<button class="btn pink" type="button" id="q-done">🚀 לאתר שלי</button>' : ''}
+        <button class="btn" type="button" id="q-go">▶ ${inWelcome ? 'מתאמנים עכשיו' : 'יוצאים לאימון שלי'}</button>
         <button class="btn ghost" type="button" id="q-mix">🔀 תרגילים אחרים</button>
         <button class="btn ghost" type="button" id="q-again">↺ עושים שוב את החידון</button>
       </div>
     </div></div>`;
   box.querySelectorAll('.levels button').forEach(b => b.addEventListener('click', () => { me.level = +b.dataset.l; store.set('me', me); renderResult(); refreshPlan(); }));
   $('#q-mix').addEventListener('click', () => { me.seed++; store.set('me', me); renderResult(); refreshPlan(); });
-  $('#q-again').addEventListener('click', () => { qs.i = 0; qs.answers = []; me.level = 0; renderQuiz(); });
-  $('#q-go').addEventListener('click', () => { if (W.on) stopW(); startW(); });
+  $('#q-again').addEventListener('click', () => { qs.i = inWelcome ? -1 : 0; qs.answers = []; renderQuiz(); });
+  $('#q-go').addEventListener('click', () => { if (inWelcome) closeWelcome(); if (W.on) stopW(); startW(); });
+  if (inWelcome) { $('#q-done').addEventListener('click', () => closeWelcome(true)); $('#q-done').focus(); $('#w-title').textContent = 'האתר מוכן בשבילך! 🎉'; $('#w-sub').textContent = 'הכנתי לך אימון בדיוק ברמה שלך.'; welcomeA && welcomeA.play(PARTY); }
+}
+function greet() {
+  const h = $('#hello');
+  if (!me.level) { h.hidden = true; return; }
+  const L = LEVELS[me.level];
+  h.hidden = false;
+  h.innerHTML = `<span>${L.emoji} רמת ${L.name} · האימון שלך מוכן</span><button class="btn" type="button" id="hello-go">▶ מתחילים</button>`;
+  $('#hello-go').addEventListener('click', () => { if (W.on) stopW(); startW(); });
+  heroLines[0][0] = `היי! מוכנים לרמת ${L.name}? ${L.emoji}`;
+  $('#hero-say').textContent = heroLines[hl][0];
+}
+let welcomeA = null, lastFocus = null;
+function openWelcome() {
+  inWelcome = true; lastFocus = document.activeElement;
+  const w = $('#welcome'); w.hidden = false;
+  document.body.style.overflow = 'hidden';
+  welcomeA = Animator($('#w-rig')); anims.push(welcomeA); welcomeA.play(WAVE);
+  $('#wslot').innerHTML = `<div class="wstart">
+    <ul><li><span>🎂</span>מספרים בני כמה אתם</li><li><span>💪</span>עונים על 6 שאלות קצרות על הכושר שלכם</li><li><span>🎯</span>מקבלים רמה ואימון שמתאים בדיוק לכם</li></ul>
+    <button class="btn" type="button" id="w-start">יאללה, מתחילים! 🚀</button></div>`;
+  $('#w-start').focus();
+  $('#w-start').addEventListener('click', () => {
+    $('#wslot').innerHTML = ''; $('#wslot').appendChild($('#quizbox'));
+    welcomeA.play(EX.jacks);
+    $('#w-sub').textContent = 'עונים בכנות, אין תשובות לא נכונות.';
+    qs.i = -1; qs.answers = []; renderQuiz();
+  });
+}
+function closeWelcome(toTop) {
+  inWelcome = false; store.set('onboarded', true);
+  $('#quiz .wrap').appendChild($('#quizbox'));
+  $('#welcome').hidden = true;
+  document.body.style.overflow = '';
+  if (welcomeA) { anims.splice(anims.indexOf(welcomeA), 1); welcomeA = null; }
+  renderResult(); greet();
+  if (toTop) { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); toast('ברוכים הבאים! האתר מותאם לך עכשיו 💛'); }
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function refreshPlan() {
+  greet();
   const pl = makePlan(), L = LEVELS[pl.lv];
   $('#plan-meta').textContent = `${L.emoji} רמת ${L.name} · ${pl.main.length} תרגילים${pl.rounds > 1 ? ' × ' + pl.rounds + ' סבבים' : ''} · בערך ${planMinutes(pl)} דקות`;
   $('#mine').innerHTML = me.level
@@ -1557,6 +1626,15 @@ swatches('#sw-skin', SKINS, 'skin');
 swatches('#sw-shirt', SHIRTS, 'shirt');
 swatches('#sw-hair', HAIRS, 'hair', true);
 
+document.addEventListener('keydown', e => {
+  if (!inWelcome || e.key !== 'Tab') return;
+  const f = [...$('#welcome').querySelectorAll('button:not([disabled])')];
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
 /* ---------- reveal on scroll ---------- */
 const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); rv.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.block .card, .block h2, .fact, .flip').forEach(n => { n.classList.add('reveal'); rv.observe(n); });
@@ -1566,6 +1644,7 @@ show('jacks');
 qs.i = me.level ? QUIZ.length : 0;
 renderQuiz();
 refreshPlan();
+if (!store.get('onboarded', false)) openWelcome();
 renderStreak();
 })();
 </script>
