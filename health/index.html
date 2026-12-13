@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>כוח־על: אוכל טוב ואימון בבית לילדים ולנוער</title>
-<meta name="claude:search" content="אתר בריאות בעברית לילדים ולנוער, על אוכל נכון ואימון בבית. בונים צלחת מאוזנת במשחק לחיצות, רואים כמה קוביות סוכר יש בכל משקה, הופכים כרטיסי נכון או מיתוס, ממלאים בקבוק מים וסומנים משימות יומיות. דמות מצוירת מדגימה כל תרגיל (קפיצות פיסוק, סקוואט, שכיבות סמיכה, פלאנק ועוד) ומריצה סבב אימון עם טיימר. רקע סגול כהה עם ירוק ליים, ורוד ותכלת.">
+<meta name="claude:search" content="אתר בריאות בעברית לילדים ולנוער, על אוכל נכון ואימון בבית. בונים צלחת מאוזנת במשחק לחיצות, רואים כמה קוביות סוכר יש בכל משקה, הופכים כרטיסי נכון או מיתוס, ממלאים בקבוק מים וסומנים משימות יומיות. חידון של 6 שאלות קובע רמה (נבט, להבה או ברק) ובונה אימון אישי. דמות מצוירת מדגימה 25 תרגילים בחמש קטגוריות (חימום, קרדיו, כוח, בטן וגב, מתיחות) ומריצה את האימון עם טיימר. רקע סגול כהה עם ירוק ליים, ורוד ותכלת.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#130F3A">
 <meta name="description" content="אתר בריאות לילדים ולנוער: בונים צלחת מאוזנת, בודקים כמה סוכר יש במשקה, סופרים כוסות מים ומתאמנים בבית עם דמות מצוירת שמראה כל תרגיל.">
@@ -224,6 +224,53 @@ section.block{padding:64px 0}
 .streak{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:800}
 .streak b{font-family:var(--display);font-weight:400;font-size:1.8rem;color:var(--orange)}
 
+
+/* quiz */
+.quiz{position:relative;overflow:hidden;min-height:420px;display:grid}
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.qbar{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow));transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.qnum{font-weight:800;color:var(--muted);white-space:nowrap}
+.qq{animation:slidein .45s cubic-bezier(.2,1.2,.4,1) both}
+.qq h3{font-size:clamp(1.5rem,3.6vw,2.2rem);margin-bottom:18px}
+.qq .big-emoji{display:inline-block;font-size:3rem;animation:wiggle 1.6s ease-in-out infinite;margin-bottom:6px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.answers button{border:0;border-radius:20px;padding:18px 18px;min-height:76px;text-align:start;font-weight:800;font-size:1.15rem;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line),0 6px 0 -1px #17124A;display:flex;gap:12px;align-items:center;animation:popin .45s cubic-bezier(.3,1.5,.5,1) both;transition:transform .12s,background .2s}
+.answers button:nth-child(2){animation-delay:.06s}.answers button:nth-child(3){animation-delay:.12s}.answers button:nth-child(4){animation-delay:.18s}
+.answers button:hover{transform:translateY(-3px);background:#3A3195}
+.answers button .dot{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:1.1rem}
+.answers button.picked{background:var(--lime);color:var(--bg);transform:scale(1.04)}
+.answers button.picked .dot{background:rgba(0,0,0,.12)}
+@media (max-width:600px){.answers{grid-template-columns:1fr}}
+@keyframes slidein{from{opacity:0;transform:translateX(-60px)}}
+@keyframes popin{from{opacity:0;transform:scale(.7)}}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}
+.qback{background:none;border:0;color:var(--muted);font-weight:800;padding:8px 0;margin-top:14px}
+.result{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;animation:slidein .5s both}
+.badge{position:relative;width:200px;height:200px;display:grid;place-items:center;text-align:center}
+.badge::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(var(--lv) 0 12deg,transparent 12deg 24deg);opacity:.35;animation:spin 18s linear infinite}
+.badge::after{content:"";position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3,transparent 60%),var(--lv);box-shadow:0 12px 0 -2px rgba(0,0,0,.25)}
+.badge div{position:relative;z-index:1;color:var(--bg);font-family:var(--display);font-size:1.6rem;line-height:1.1;animation:zoomin .8s cubic-bezier(.3,1.6,.5,1) both}
+.badge div span{display:block;font-size:3.4rem}
+@keyframes zoomin{from{transform:scale(0) rotate(-30deg)}}
+.result h3{font-size:clamp(1.8rem,4vw,2.6rem)}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.levels button{border:0;border-radius:14px;padding:8px 14px;background:var(--card2);font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}
+.levels button[aria-pressed=true]{background:var(--lv,var(--lime));color:var(--bg);box-shadow:none}
+.plan{display:grid;gap:10px;margin:14px 0 18px}
+.plan .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.plan .grp b{min-width:7.5em;font-weight:800;color:var(--muted)}
+.plan .chip{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:var(--card2);font-weight:700;animation:popin .4s both}
+.plan .chip small{color:var(--muted);font-weight:700}
+@media (max-width:700px){.result{grid-template-columns:1fr;justify-items:center;text-align:center}.plan .grp{justify-content:center}.plan .grp b{min-width:0;width:100%}.result .row-btns{justify-content:center!important}}
+/* exercise tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:0;border-radius:999px;padding:7px 12px;background:var(--card2);font-weight:800;font-size:.92rem}
+.tabs button[aria-pressed=true]{background:var(--lime);color:var(--bg)}
+.exlist button .lv{position:absolute;top:8px;left:10px;font-size:.7rem;letter-spacing:2px;color:var(--orange)}
+.mine{margin-top:12px;padding:12px 16px;border-radius:16px;background:rgba(198,255,61,.1);font-weight:700}
+.mine a{color:var(--lime);font-weight:800}
+
 /* rig */
 .rig .limb{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rig .far{filter:brightness(.78)}
@@ -246,7 +293,8 @@ footer .card{background:var(--bg2)}
 footer h3{color:var(--ink)}
 
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,140%);z-index:70;background:#fff;color:var(--bg);font-weight:800;padding:12px 20px;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px);text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast:empty{display:none}
+.toast{visibility:hidden}.toast.show{visibility:visible;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;z-index:80;width:10px;height:16px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 
@@ -267,6 +315,7 @@ footer h3{color:var(--ink)}
       <a href="#missions">משימות</a>
       <a href="#food">אוכל</a>
       <a href="#water">שתייה</a>
+      <a href="#quiz">חידון</a>
       <a href="#gym">אימון</a>
       <a href="#sleep">שינה</a>
     </nav>
@@ -416,11 +465,20 @@ footer h3{color:var(--ink)}
   </div>
 </section>
 
+<section class="block" id="quiz">
+  <div class="wrap">
+    <span class="kicker">🎯 חידון רמה</span>
+    <h2>מה הרמה שלך?</h2>
+    <p class="sub">עונים על 6 שאלות קצרות, וג׳ט בונה לך אימון אישי בדיוק ברמה שלך. אין תשובות נכונות או לא נכונות, עונים בכנות.</p>
+    <div class="card quiz" id="quizbox" aria-live="polite"></div>
+  </div>
+</section>
+
 <section class="block" id="gym">
   <div class="wrap">
     <span class="kicker">🏋️ אימון בבית</span>
     <h2>מתאמנים עם ג׳ט</h2>
-    <p class="sub">לא צריך מכשירים, רק קצת מקום בסלון. בוחרים תרגיל כדי לראות איך עושים אותו, או לוחצים על "יוצאים לאימון" לסבב מלא עם טיימר.</p>
+    <p class="sub">לא צריך מכשירים, רק קצת מקום בסלון. בוחרים תרגיל כדי לראות איך עושים אותו, או לוחצים על "יוצאים לאימון" לאימון האישי שלכם עם טיימר.</p>
     <div class="gym">
       <div>
         <div class="stage" id="stage">
@@ -449,6 +507,7 @@ footer h3{color:var(--ink)}
           <button class="btn ghost" type="button" id="sound" aria-pressed="true">🔊 צלילים</button>
           <span class="meta" id="plan-meta"></span>
         </div>
+        <p class="mine" id="mine"></p>
         <div class="card howto">
           <h3><span id="how-emoji">⭐</span><span id="how-title">איך עושים?</span></h3>
           <ol id="how-steps"></ol>
@@ -458,7 +517,8 @@ footer h3{color:var(--ink)}
       <aside>
         <div class="card">
           <h3>התרגילים</h3>
-          <p class="hint">לוחצים כדי לראות את ג׳ט עושה את התרגיל.</p>
+          <p class="hint">25 תרגילים. בוחרים קטגוריה ולוחצים על תרגיל כדי לראות את ג׳ט עושה אותו.</p>
+          <div class="tabs" id="tabs" role="group" aria-label="קטגוריות"></div>
           <div class="exlist" id="exlist"></div>
           <div class="dresser">
             <span class="lab">להלביש את ג׳ט</span>
@@ -541,7 +601,7 @@ if (!AGES[age]) age = 'mid';
 const R = Math.PI / 180;
 const LEN = { torso: 58, ua: 30, fa: 28, th: 38, sh: 38, head: 23 };
 const GROUND = 272, CX = 150;
-const BASE = { t: 0, h: 0, la1: -8, la2: -4, ra1: 8, ra2: 4, ll1: -3, ll2: -3, rl1: 3, rl2: 3, lift: 0 };
+const BASE = { t: 0, h: 0, la1: -8, la2: -4, ra1: 8, ra2: 4, ll1: -3, ll2: -3, rl1: 3, rl2: 3, lift: 0, toe: 0, ax: 0 };
 const P = o => Object.assign({}, BASE, o);
 const seg = (p, a, l) => [p[0] + Math.sin(a * R) * l, p[1] + Math.cos(a * R) * l];
 const NS = 'http://www.w3.org/2000/svg';
@@ -640,10 +700,11 @@ function makeRig(svg, opts = {}) {
     const rk = seg(hR, p.rl1, LEN.th), rf = seg(rk, p.rl2, LEN.sh);
     const hd = p.t * .8 + p.h;
     const hc = [neck[0] + Math.sin(hd * R) * (LEN.head + 3), neck[1] - Math.cos(hd * R) * (LEN.head + 3)];
-    let maxY = Math.max(lf[1] + 6, rf[1] + 6, lh[1] + 6, rh[1] + 6, le[1] + 6, re[1] + 6, lk[1] + 6, rk[1] + 6, hc[1] + LEN.head);
+    let maxY = Math.max(14, neck[1] + 14, lf[1] + 6, rf[1] + 6, lh[1] + 6, rh[1] + 6, le[1] + 6, re[1] + 6, lk[1] + 6, rk[1] + 6, hc[1] + LEN.head);
     const oy = GROUND - maxY - p.lift;
     let ox;
-    if (p.anchor === 'feet') ox = CX + (p.ax || 0) - (lf[0] + rf[0]) / 2; else ox = CX + (p.ax || 0);
+    if (p.anchor === 'feet') ox = CX + (p.ax || 0) - (lf[0] + rf[0]) / 2;
+    else if (p.anchor === 'knee') ox = CX + (p.ax || 0) - (lk[0] + rk[0]) / 2; else ox = CX + (p.ax || 0);
     g.setAttribute('transform', `translate(${ox.toFixed(1)} ${oy.toFixed(1)})`);
     const s = Math.max(.45, 1 - p.lift / 70);
     shadow.setAttribute('cx', (ox + (lf[0] + rf[0] + neck[0]) / 3).toFixed(1));
@@ -658,7 +719,7 @@ function makeRig(svg, opts = {}) {
     const leg = (q, s0, k, ft, legAng) => {
       q.skin.setAttribute('d', `M${pt(s0)} L${pt(k)} L${pt(ft)}`);
       q.cloth.setAttribute('d', `M${pt(s0)} L${pt(lerp2(s0, k, .55))}`);
-      const toe = side ? [ft[0] + 9 * Math.cos((legAng) * R), ft[1] - 9 * Math.sin(legAng * R) ] : [ft[0], ft[1] + .1];
+      const toe = side ? [ft[0] + 9 * Math.cos((legAng - p.toe) * R), ft[1] - 9 * Math.sin((legAng - p.toe) * R)] : [ft[0], ft[1] + .1];
       q.end.setAttribute('d', `M${pt(ft)} L${pt(toe)}`);
       q.sole.setAttribute('d', `M${pt([ft[0], ft[1] + 4])} L${pt([toe[0], toe[1] + 4])}`);
     };
@@ -749,16 +810,204 @@ const EX = {
 const IDLE = { facing: 0, anchor: 'hip', frames: [P({}), P({ la1: -12, la2: -2, ra1: 12, ra2: 2, lift: 0, t: 0, h: 3 })], dur: [1000, 1000] };
 const WAVE = { facing: 0, anchor: 'hip', frames: [P({ ra1: 145, ra2: 190, la1: -12 }), P({ ra1: 150, ra2: 140, la1: -12, h: 4 })], dur: [380, 380] };
 const PARTY = { facing: 0, anchor: 'hip', frames: [P({ la1: -150, la2: -165, ra1: 150, ra2: 165, lift: 0, ll1: -8, rl1: 8, ll2: -6, rl2: 6 }), P({ la1: -165, la2: -175, ra1: 165, ra2: 175, lift: 34, ll1: -18, ll2: 20, rl1: 18, rl2: -20 })], dur: [280, 320] };
-const ORDER = ['jacks', 'squat', 'highknees', 'pushup', 'lunge', 'plank', 'stretch'];
-for (const k in EX) EX[k].frames.forEach(f => { f.anchor = EX[k].anchor; f.ax = EX[k].ax || 0; });
-[IDLE, WAVE, PARTY].forEach(m => m.frames.forEach(f => { f.anchor = 'hip'; f.ax = 0; }));
+
+const SIDE_STAND = { la1: 4, la2: 8, ra1: 8, ra2: 12, ll1: -2, ll2: -2, rl1: 2, rl2: 2 };
+const SQ_DOWN = { t: 32, h: -14, la1: 84, la2: 88, ra1: 92, ra2: 95, ll1: 78, ll2: -18, rl1: 82, rl2: -14 };
+const HIPS = { la1: -35, la2: 50, ra1: -30, ra2: 55 };
+const PLANK_UP = { t: 63, h: 12, la1: -2, la2: -2, ra1: 2, ra2: 2, ll1: -63, ll2: -63, rl1: -62, rl2: -62 };
+Object.assign(EX, {
+  armcircles: {
+    name: 'סיבובי ידיים', emoji: '🌀', facing: 0, anchor: 'hip', cue: 'עיגולים קטנים', cat: 'warm', lvl: 1,
+    frames: [P({ la1: -82, la2: -80, ra1: 82, ra2: 80 }), P({ la1: -94, la2: -102, ra1: 94, ra2: 102 }), P({ la1: -102, la2: -104, ra1: 102, ra2: 104 }), P({ la1: -90, la2: -84, ra1: 90, ra2: 84 })],
+    dur: [200, 200, 200, 200],
+    steps: ['עומדים ישר ופותחים ידיים לצדדים בגובה הכתפיים.', 'מסובבים את הידיים בעיגולים קטנים קדימה.', 'אחרי חצי זמן מחליפים כיוון ומסובבים אחורה.', 'הכתפיים רפויות, לא מרימים אותן לאוזניים.'],
+    safe: 'זה חימום, אז מתחילים לאט ומגבירים.'
+  },
+  rope: {
+    name: 'חבל דמיוני', emoji: '🪢', facing: 0, anchor: 'hip', cue: 'קפיצות קטנות', cat: 'warm', lvl: 1,
+    frames: [P({ la1: -24, la2: -70, ra1: 24, ra2: 70 }), P({ la1: -28, la2: -115, ra1: 28, ra2: 115, lift: 14, ll1: -2, ll2: 4, rl1: 2, rl2: -4 })],
+    dur: [230, 230],
+    steps: ['מדמיינים שמחזיקים חבל קפיצה.', 'מסובבים את כפות הידיים ליד המותניים.', 'קופצים קפיצות קטנות על קצות האצבעות.', 'נוחתים רך ושומרים על קצב.'],
+    safe: 'קפיצות נמוכות מספיקות. לא צריך לקפוץ גבוה.'
+  },
+  punches: {
+    name: 'אגרופים', emoji: '🥊', facing: 1, anchor: 'feet', cue: 'ימין, שמאל, ימין!', cat: 'warm', lvl: 1,
+    frames: [
+      P({ t: 6, ll1: -14, ll2: -10, rl1: 12, rl2: 6, ra1: 88, ra2: 90, la1: 30, la2: 170 }),
+      P({ t: 4, ll1: -14, ll2: -10, rl1: 12, rl2: 6, ra1: 35, ra2: 165, la1: 30, la2: 170, lift: 3 }),
+      P({ t: 8, ll1: -14, ll2: -10, rl1: 12, rl2: 6, la1: 88, la2: 90, ra1: 35, ra2: 165 }),
+      P({ t: 4, ll1: -14, ll2: -10, rl1: 12, rl2: 6, ra1: 35, ra2: 165, la1: 30, la2: 170, lift: 3 })
+    ],
+    dur: [170, 200, 170, 200],
+    steps: ['רגל אחת קצת קדימה, ברכיים רכות.', 'אגרופים ליד הסנטר, כמו מתאגרפים.', 'שולחים יד אחת קדימה ומחזירים, ואז את השנייה.', 'מקפצים קלות על הרגליים.'],
+    safe: 'לא נועלים את המרפק עד הסוף. שולחים ומחזירים מהר.'
+  },
+  calf: {
+    name: 'קצות האצבעות', emoji: '🩰', facing: 1, anchor: 'feet', cue: 'למעלה... ולמטה', cat: 'warm', lvl: 1,
+    frames: [P(Object.assign({}, HIPS)), P(Object.assign({ lift: 8, toe: 55, h: -4 }, HIPS))],
+    dur: [600, 600],
+    steps: ['עומדים ישר, ידיים על המותניים.', 'עולים לאט על קצות האצבעות.', 'מחזיקים שנייה למעלה.', 'יורדים לאט לעקבים.'],
+    safe: 'מתנדנדים? אפשר להחזיק קיר או כיסא.'
+  },
+  buttkicks: {
+    name: 'עקבים לישבן', emoji: '👟', facing: 1, anchor: 'hip', cue: 'נוגעים בישבן!', cat: 'cardio', lvl: 1,
+    frames: [
+      P({ ll1: -12, ll2: -160, rl1: 4, rl2: 2, la1: 40, la2: 120, ra1: -30, ra2: 20, lift: 6 }),
+      P({ ll1: -4, ll2: -40, rl1: 0, rl2: -10, la1: 5, la2: 60, ra1: 5, ra2: 60 }),
+      P({ rl1: -12, rl2: -160, ll1: 4, ll2: 2, ra1: 40, ra2: 120, la1: -30, la2: 20, lift: 6 }),
+      P({ rl1: -4, rl2: -40, ll1: 0, ll2: -10, la1: 5, la2: 60, ra1: 5, ra2: 60 })
+    ],
+    dur: [190, 190, 190, 190],
+    steps: ['רצים במקום.', 'בכל צעד מעיפים את העקב אחורה לכיוון הישבן.', 'הברכיים מצביעות למטה.', 'הידיים זזות כמו בריצה.'],
+    safe: 'נוחתים על קצות האצבעות ולא על העקב.'
+  },
+  skater: {
+    name: 'קפיצות מחליק', emoji: '⛸️', facing: 0, anchor: 'hip', cue: 'מצד לצד!', cat: 'cardio', lvl: 2,
+    frames: [
+      P({ ax: -34, t: -14, ll1: -10, ll2: 4, rl1: -25, rl2: -60, la1: -50, la2: -30, ra1: -30, ra2: -10 }),
+      P({ ax: 0, lift: 26, ll1: -10, ll2: -10, rl1: 10, rl2: 10, la1: -12, la2: -8, ra1: 12, ra2: 8 }),
+      P({ ax: 34, t: 14, rl1: 10, rl2: -4, ll1: 25, ll2: 60, ra1: 50, ra2: 30, la1: 30, la2: 10 }),
+      P({ ax: 0, lift: 26, ll1: -10, ll2: -10, rl1: 10, rl2: 10, la1: -12, la2: -8, ra1: 12, ra2: 8 })
+    ],
+    dur: [320, 260, 320, 260],
+    steps: ['קופצים הצידה ונוחתים על רגל אחת.', 'הרגל השנייה עוברת מאחור, כמו מחליק על הקרח.', 'הידיים מתנדנדות לכיוון הקפיצה.', 'קופצים לצד השני.'],
+    safe: 'מתחילים עם קפיצה קטנה, ומגדילים כשמרגישים יציבים.'
+  },
+  climbers: {
+    name: 'מטפסי הרים', emoji: '⛰️', facing: 1, anchor: 'hip', ax: -10, cue: 'ברכיים לחזה!', cat: 'cardio', lvl: 2,
+    frames: [P(Object.assign({}, PLANK_UP, { rl1: 40, rl2: -100 })), P(Object.assign({}, PLANK_UP, { ll1: 40, ll2: -100 }))],
+    dur: [260, 260],
+    steps: ['עומדים בעמידת שכיבת סמיכה, ידיים מתחת לכתפיים.', 'מקרבים ברך אחת לחזה.', 'מחליפים רגליים מהר, כמו ריצה על הרצפה.', 'הישבן נשאר נמוך.'],
+    safe: 'אפשר לעשות לאט, צעד אחרי צעד, בלי קפיצה.'
+  },
+  jumpsquat: {
+    name: 'סקוואט קפיצה', emoji: '🚀', facing: 1, anchor: 'feet', cue: 'למטה... וטיל!', cat: 'cardio', lvl: 2,
+    frames: [P(SQ_DOWN), P({ t: -4, h: -10, la1: 170, la2: 175, ra1: 175, ra2: 180, ll1: -4, ll2: 4, rl1: 0, rl2: 6, lift: 36, toe: 40 }), P(SIDE_STAND)],
+    dur: [380, 420, 420],
+    steps: ['יורדים לסקוואט.', 'דוחפים חזק מהרגליים וקופצים למעלה.', 'הידיים עפות לתקרה.', 'נוחתים רך ישר לתוך הסקוואט הבא.'],
+    safe: 'נוחתים על כל כף הרגל, עם ברכיים כפופות.'
+  },
+  starjump: {
+    name: 'קפיצת כוכב', emoji: '🌟', facing: 0, anchor: 'hip', cue: 'נהיים כוכב!', cat: 'cardio', lvl: 3,
+    frames: [P({ h: 6, la1: -20, la2: 20, ra1: 20, ra2: -20, ll1: -35, ll2: 20, rl1: 35, rl2: -20 }), P({ la1: -135, la2: -140, ra1: 135, ra2: 140, ll1: -30, ll2: -30, rl1: 30, rl2: 30, lift: 46 })],
+    dur: [450, 450],
+    steps: ['מתכופפים נמוך, ידיים ליד הברכיים.', 'קופצים הכי גבוה שאפשר.', 'באוויר פותחים ידיים ורגליים כמו כוכב.', 'נוחתים רך וחוזרים לכפיפה.'],
+    safe: 'צריך מקום פנוי מסביב. מזיזים קודם כיסאות ושולחן.'
+  },
+  burpee: {
+    name: 'ברפי', emoji: '🔥', facing: 1, anchor: 'hip', cue: 'הכי קשה, הכי שווה', cat: 'cardio', lvl: 3,
+    frames: [
+      P(SIDE_STAND),
+      P({ t: 60, h: -6, la1: -2, la2: -2, ra1: 2, ra2: 2, ll1: 75, ll2: -35, rl1: 78, rl2: -32 }),
+      P(PLANK_UP),
+      P({ t: 60, h: -6, la1: -2, la2: -2, ra1: 2, ra2: 2, ll1: 75, ll2: -35, rl1: 78, rl2: -32 }),
+      P({ t: -4, h: -10, la1: 170, la2: 175, ra1: 175, ra2: 180, ll1: -4, ll2: 4, rl1: 0, rl2: 6, lift: 36, toe: 40 })
+    ],
+    dur: [380, 400, 450, 380, 450],
+    steps: ['מתכופפים ומניחים ידיים על הרצפה.', 'קופצים עם הרגליים אחורה לעמידת שכיבת סמיכה.', 'קופצים חזרה עם הרגליים לידיים.', 'קופצים למעלה עם ידיים לתקרה.'],
+    safe: 'קשה? צועדים אחורה וקדימה במקום לקפוץ.', thumb: 2
+  },
+  kneepush: {
+    name: 'שכיבות סמיכה על הברכיים', emoji: '🙌', facing: 1, anchor: 'knee', ax: -10, cue: 'אפשר על הברכיים', cat: 'strength', lvl: 1,
+    frames: [
+      P({ t: 68, h: 12, la1: -2, la2: -2, ra1: 2, ra2: 2, ll1: -30, ll2: -95, rl1: -29, rl2: -94 }),
+      P({ t: 86, h: 12, la1: -105, la2: -2, ra1: -100, ra2: 2, ll1: -55, ll2: -110, rl1: -54, rl2: -109 })
+    ],
+    dur: [700, 700],
+    steps: ['ברכיים על הרצפה, ידיים מתחת לכתפיים.', 'הגוף ישר מהברכיים עד הראש.', 'מכופפים מרפקים ויורדים עם החזה.', 'דוחפים ועולים.'],
+    safe: 'שמים מגבת מתחת לברכיים כדי שיהיה רך.'
+  },
+  bridge: {
+    name: 'גשר', emoji: '🌉', facing: 1, anchor: 'feet', cue: 'מרימים אגן!', cat: 'strength', lvl: 1,
+    frames: [
+      P({ t: -99, h: 9, la1: 80, la2: 80, ra1: 82, ra2: 82, ll1: 60, ll2: 0, rl1: 62, rl2: 2 }),
+      P({ t: -119, h: 25, la1: 80, la2: 80, ra1: 82, ra2: 82, ll1: 90, ll2: 0, rl1: 92, rl2: 2 })
+    ],
+    dur: [800, 800],
+    steps: ['שוכבים על הגב, ברכיים כפופות וכפות רגליים על הרצפה.', 'ידיים לצד הגוף.', 'לוחצים בעקבים ומרימים את האגן לתקרה.', 'מחזיקים שנייה ויורדים לאט.'],
+    safe: 'הכתפיים והראש נשארים על הרצפה.'
+  },
+  sidelunge: {
+    name: 'מכרע לצד', emoji: '↔️', facing: 0, anchor: 'feet', cue: 'ישבן אחורה, לצד', cat: 'strength', lvl: 2,
+    frames: [
+      P({ ll1: -20, ll2: -20, rl1: 20, rl2: 20, la1: -10, la2: 60, ra1: 10, ra2: -60 }),
+      P({ t: -6, ll1: -36, ll2: -36, rl1: 52, rl2: -4, la1: -10, la2: 60, ra1: 10, ra2: -60 }),
+      P({ ll1: -20, ll2: -20, rl1: 20, rl2: 20, la1: -10, la2: 60, ra1: 10, ra2: -60 }),
+      P({ t: 6, rl1: 36, rl2: 36, ll1: -52, ll2: 4, la1: -10, la2: 60, ra1: 10, ra2: -60 })
+    ],
+    dur: [550, 650, 550, 650],
+    steps: ['עומדים עם רגליים פתוחות ורחבות.', 'מכופפים ברך אחת ושולחים את הישבן אחורה.', 'הרגל השנייה נשארת ישרה.', 'חוזרים לאמצע ועוברים לצד השני.'],
+    safe: 'כף הרגל של הרגל הכפופה נשארת כולה על הרצפה.'
+  },
+  crunch: {
+    name: 'כפיפות בטן', emoji: '🍫', facing: 1, anchor: 'feet', cue: 'בטן חזקה', cat: 'core', lvl: 1,
+    frames: [
+      P({ t: -92, h: 3, la1: 180, la2: 180, ra1: 178, ra2: 178, ll1: 140, ll2: 20, rl1: 142, rl2: 22 }),
+      P({ t: -45, h: -4, la1: 118, la2: 115, ra1: 120, ra2: 118, ll1: 140, ll2: 20, rl1: 142, rl2: 22 })
+    ],
+    dur: [700, 700],
+    steps: ['שוכבים על הגב, ברכיים כפופות.', 'ידיים מושטות לתקרה.', 'מרימים את הכתפיים ומושיטים ידיים לברכיים.', 'יורדים לאט.'],
+    safe: 'לא מושכים את הצוואר. הבטן עושה את העבודה.'
+  },
+  superman: {
+    name: 'סופרמן', emoji: '🦸', facing: 1, anchor: 'hip', ax: -20, cue: 'עפים!', cat: 'core', lvl: 2,
+    frames: [
+      P({ t: 90, h: -2, la1: 84, la2: 84, ra1: 86, ra2: 86, ll1: -94, ll2: -94, rl1: -95, rl2: -95 }),
+      P({ t: 72, h: -6, la1: 58, la2: 52, ra1: 60, ra2: 54, ll1: -76, ll2: -68, rl1: -77, rl2: -69 })
+    ],
+    dur: [900, 900],
+    steps: ['שוכבים על הבטן, ידיים מושטות קדימה.', 'מרימים יחד ידיים, חזה ורגליים מהרצפה.', 'מחזיקים שנייה כמו סופרמן באוויר.', 'יורדים לאט.'],
+    safe: 'המבט לרצפה, כדי שהצוואר יישאר ישר.'
+  },
+  cobra: {
+    name: 'קוברה', emoji: '🐍', facing: 1, anchor: 'hip', ax: -20, cue: 'חזה למעלה, נושמים', cat: 'stretch', lvl: 1,
+    frames: [
+      P({ t: 88, h: 0, la1: -95, la2: -95, ra1: -93, ra2: -93, ll1: -93, ll2: -93, rl1: -94, rl2: -94 }),
+      P({ t: 48, h: -10, la1: 2, la2: 2, ra1: 4, ra2: 4, ll1: -93, ll2: -93, rl1: -94, rl2: -94 })
+    ],
+    dur: [1300, 1300],
+    steps: ['שוכבים על הבטן, ידיים ליד החזה.', 'דוחפים לאט ומרימים את החזה.', 'האגן נשאר על הרצפה.', 'נושמים ויורדים לאט.'],
+    safe: 'עולים רק עד כמה שנוח לגב.'
+  },
+  butterfly: {
+    name: 'פרפר', emoji: '🦋', facing: 0, anchor: 'hip', cue: 'כנפיים רכות', cat: 'stretch', lvl: 1,
+    frames: [
+      P({ la1: -5, la2: 40, ra1: 5, ra2: -40, ll1: -80, ll2: 80, rl1: 80, rl2: -80 }),
+      P({ la1: -5, la2: 40, ra1: 5, ra2: -40, ll1: -96, ll2: 96, rl1: 96, rl2: -96, h: 4 })
+    ],
+    dur: [600, 600],
+    steps: ['יושבים על הרצפה, כפות הרגליים צמודות.', 'מחזיקים את כפות הרגליים בידיים.', 'מנפנפים בברכיים למעלה ולמטה כמו כנפיים.', 'הגב ישר ונושמים.'],
+    safe: 'לא לוחצים על הברכיים בידיים.'
+  },
+  quad: {
+    name: 'מתיחת ירך', emoji: '🦩', facing: 1, anchor: 'feet', hold: true, cue: 'עומדים כמו פלמינגו', cat: 'stretch', lvl: 1,
+    frames: [
+      P({ ll1: -5, ll2: -165, rl1: 1, rl2: 1, la1: -10, la2: -25, ra1: 90, ra2: 92 }),
+      P({ ll1: -7, ll2: -167, rl1: 2, rl2: 2, la1: -11, la2: -26, ra1: 86, ra2: 88, h: 3 })
+    ],
+    dur: [1200, 1200],
+    steps: ['עומדים על רגל אחת.', 'תופסים את כף הרגל השנייה מאחור ומקרבים לישבן.', 'הברכיים צמודות זו לזו.', 'אחרי חצי זמן מחליפים רגל.'],
+    safe: 'אפשר להחזיק קיר עם היד השנייה.'
+  }
+});
+Object.assign(EX.jacks, { cat: 'cardio', lvl: 1 });
+Object.assign(EX.highknees, { cat: 'cardio', lvl: 1 });
+Object.assign(EX.squat, { cat: 'strength', lvl: 1 });
+Object.assign(EX.pushup, { cat: 'strength', lvl: 2 });
+Object.assign(EX.lunge, { cat: 'strength', lvl: 2 });
+Object.assign(EX.plank, { cat: 'core', lvl: 1 });
+Object.assign(EX.stretch, { cat: 'stretch', lvl: 1 });
+const CATS = [['warm', 'חימום', '🌡️'], ['cardio', 'קרדיו', '❤️'], ['strength', 'כוח', '💪'], ['core', 'בטן וגב', '🎯'], ['stretch', 'מתיחות', '🧘']];
+const ORDER = CATS.flatMap(([c]) => Object.keys(EX).filter(k => EX[k].cat === c));
+for (const k in EX) EX[k].frames.forEach(f => { f.anchor = EX[k].anchor; f.ax += EX[k].ax || 0; });
+[IDLE, WAVE, PARTY].forEach(m => m.frames.forEach(f => { f.anchor = 'hip'; }));
 
 const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 const mix = (a, b, k) => { const o = {}; for (const key in a) o[key] = typeof a[key] === 'number' ? a[key] + (b[key] - a[key]) * k : (k < .5 ? a[key] : b[key]); return o; };
 
 function Animator(svg) {
   const rig = makeRig(svg);
-  const self = { rig, move: IDLE, i: 0, start: 0, pose: P({ anchor: 'hip', ax: 0 }), blend: null, cycles: 0, onCycle: null, running: true, facing: 0, speed: 1 };
+  const self = { svg, rig, move: IDLE, i: 0, start: 0, pose: P({ anchor: 'hip', ax: 0 }), blend: null, cycles: 0, onCycle: null, running: true, facing: 0, speed: 1 };
   self.play = (move, now = performance.now()) => {
     self.blend = { from: Object.assign({}, self.pose), start: now, dur: 380 };
     self.move = move; self.i = 0; self.start = now + 380; self.cycles = 0;
@@ -796,7 +1045,7 @@ const visible = new Map();
 const io = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)));
 io.observe($('#hero-rig')); io.observe($('#gym-rig'));
 const loop = now => {
-  anims.forEach(a => { const svg = a === heroA ? $('#hero-rig') : $('#gym-rig'); if (visible.get(svg) !== false) a.tick(now); });
+  anims.forEach(a => { if (visible.get(a.svg) !== false) a.tick(now); });
   requestAnimationFrame(loop);
 };
 requestAnimationFrame(loop);
@@ -820,8 +1069,7 @@ function setAge(a) {
   $('#f-sleep').textContent = A.sleep;
   $('#s-hours').innerHTML = '<span dir="ltr">' + A.sleep + '</span> שעות';
   water.goal = A.water; renderWater();
-  const total = Math.round(ORDER.length * A.rounds * (A.work + A.rest) / 60);
-  $('#plan-meta').textContent = `${A.rounds === 1 ? 'סבב אחד' : A.rounds + ' סבבים'} · ${A.work} שניות לתרגיל · בערך ${total} דקות`;
+  if (typeof refreshPlan === 'function') refreshPlan();
 }
 document.querySelectorAll('.ages button').forEach(b => b.addEventListener('click', () => { setAge(b.dataset.age); toast('מעולה! התאמנו את האתר לגיל ' + b.dataset.label); }));
 
@@ -1013,16 +1261,23 @@ $('#sound').addEventListener('click', () => { sound = !sound; store.set('sound',
 
 const exlist = $('#exlist');
 let current = 'jacks';
-ORDER.forEach(k => {
-  const ex = EX[k];
-  const b = document.createElement('button');
-  b.type = 'button'; b.dataset.ex = k;
-  b.innerHTML = `<svg viewBox="10 70 280 215" aria-hidden="true"></svg>${ex.emoji} ${ex.name}<small>${ex.hold ? 'מחזיקים' : 'חזרות'}</small>`;
-  exlist.appendChild(b);
-  const r = makeRig(b.querySelector('svg'));
-  r.draw(ex.frames[ex.frames.length > 2 ? 2 : 1], ex.facing);
-  b.addEventListener('click', () => { if (W.on) stopW(); show(k); });
-});
+const thumbPose = ex => ex.frames[ex.thumb != null ? ex.thumb : ex.frames.length > 2 ? 2 : 1];
+let tab = 'cardio';
+function renderList() {
+  $('#tabs').innerHTML = CATS.map(([c, n, e]) => `<button type="button" data-c="${c}" aria-pressed="${c === tab}">${e} ${n}</button>`).join('');
+  exlist.innerHTML = '';
+  ORDER.filter(k => EX[k].cat === tab).forEach(k => {
+    const ex = EX[k];
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.ex = k; b.setAttribute('aria-pressed', k === current);
+    b.innerHTML = `<span class="lv" aria-label="רמה ${ex.lvl}">${'●'.repeat(ex.lvl)}${'○'.repeat(3 - ex.lvl)}</span><svg viewBox="10 70 280 215" aria-hidden="true"></svg>${ex.emoji} ${ex.name}<small>${ex.hold ? 'מחזיקים' : 'חזרות'}</small>`;
+    exlist.appendChild(b);
+    makeRig(b.querySelector('svg')).draw(thumbPose(ex), ex.facing);
+    b.addEventListener('click', () => { if (W.on) stopW(); show(k); });
+  });
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.c; renderList(); } });
+renderList();
 function showHow(k) {
   const ex = EX[k];
   $('#how-emoji').textContent = ex.emoji;
@@ -1033,6 +1288,7 @@ function showHow(k) {
 let previewStart = 0;
 function show(k) {
   current = k;
+  if (EX[k].cat !== tab) { tab = EX[k].cat; renderList(); }
   exlist.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === k));
   const ex = EX[k];
   $('#ex-name').textContent = ex.name;
@@ -1046,14 +1302,134 @@ function show(k) {
   gymA.onCycle = n => { if (!W.on && !ex.hold) { $('#t-num').textContent = n; beep(880, .06); } };
 }
 
+
+// ---------- level, quiz and personal plan ----------
+const LEVELS = {
+  1: { name: 'נבט', emoji: '🌱', color: '#C6FF3D', work: 20, rest: 20, rounds: 1, main: 5, txt: 'מתחילים בכיף ובונים כוח לאט. כל אימון מקפיץ אתכם קדימה.' },
+  2: { name: 'להבה', emoji: '🔥', color: '#FFA41C', work: 30, rest: 15, rounds: 2, main: 6, txt: 'יש לכם בסיס טוב! עכשיו מוסיפים תרגילים קשים יותר ועוד סבב.' },
+  3: { name: 'ברק', emoji: '⚡', color: '#3DE3FF', work: 40, rest: 15, rounds: 2, main: 8, txt: 'אתם בכושר מעולה. מקבלים את התרגילים הכי מאתגרים, בקצב של אלופים.' }
+};
+const GOALS = {
+  strong: { name: 'להיות חזקים', mix: { strength: 3, core: 2, cardio: 1 } },
+  fit: { name: 'כושר וסיבולת', mix: { cardio: 3, strength: 2, core: 1 } },
+  flex: { name: 'גמישות', mix: { stretch: 2, core: 2, strength: 1, cardio: 1 } },
+  fun: { name: 'כיף ותנועה', mix: { cardio: 2, strength: 2, core: 2 } }
+};
+const QUIZ = [
+  { e: '💪', q: 'כמה שכיבות סמיכה ברצף את/ה מצליח/ה לעשות?', a: ['עדיין אף אחת, או רק על הברכיים', '1 עד 5', '6 עד 15', 'יותר מ־15'] },
+  { e: '🧱', q: 'כמה זמן את/ה מחזיק/ה פלאנק?', a: ['פחות מ־15 שניות', '15 עד 30 שניות', '30 שניות עד דקה', 'יותר מדקה'] },
+  { e: '⭐', q: 'כמה קפיצות פיסוק ברצף, בלי לעצור?', a: ['עד 10', '10 עד 25', '25 עד 50', 'יותר מ־50'] },
+  { e: '🏃', q: 'כמה ימים בשבוע את/ה זז/ה לפחות שעה? (חוג, משחק בחוץ, ספורט)', a: ['0 עד 1', '2 עד 3', '4 עד 5', '6 עד 7'] },
+  { e: '🪜', q: 'עלית 3 קומות במדרגות. מה קורה?', a: ['מתנשף/ת חזק', 'קצת מתנשף/ת', 'כמעט לא מרגיש/ה', 'רץ/ה למעלה ובכלל לא מרגיש/ה'] },
+  { e: '🎯', q: 'מה הכי בא לך באימון?', a: ['💪 להיות חזק/ה', '🏃 כושר וסיבולת', '🤸 גמישות', '🎉 סתם כיף ותנועה'], goal: ['strong', 'fit', 'flex', 'fun'] }
+];
+const me = Object.assign({ level: 0, goal: 'fun', seed: 1 }, store.get('me', {}));
+const qs = { i: 0, answers: [] };
+
+function rand(seed) { let x = seed * 9301 + 49297; return () => (x = (x * 9301 + 49297) % 233280) / 233280; }
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function makePlan() {
+  const lv = me.level || 2, L = LEVELS[lv], r = rand(me.seed * 7 + lv * 31 + Object.keys(GOALS).indexOf(me.goal) * 101);
+  let work = L.work, rounds = L.rounds;
+  if (age === 'young') { work = Math.min(work, 25); rounds = Math.min(rounds, 2); }
+  if (age === 'teen' && lv === 3) { work += 5; rounds = 3; }
+  const pool = c => shuffle(ORDER.filter(k => EX[k].cat === c && EX[k].lvl <= lv), r).sort((a, b) => EX[b].lvl - EX[a].lvl);
+  const pools = {}; CATS.forEach(([c]) => pools[c] = pool(c));
+  const mix = GOALS[me.goal].mix, order = [];
+  Object.keys(mix).forEach(c => { for (let i = 0; i < mix[c]; i++) order.push(c); });
+  const main = [];
+  for (let i = 0; main.length < L.main && i < 60; i++) {
+    const c = order[i % order.length];
+    const k = pools[c].find(x => !main.includes(x));
+    if (k) main.push(k);
+  }
+  const warm = shuffle(pools.warm, r).slice(0, 2);
+  const cool = shuffle(pools.stretch.filter(k => !main.includes(k)), r).slice(0, 2);
+  // spread the main list so the same category doesn't come twice in a row
+  main.sort((a, b) => order.indexOf(EX[a].cat) - order.indexOf(EX[b].cat));
+  const spread = []; const byCat = {};
+  main.forEach(k => (byCat[EX[k].cat] = byCat[EX[k].cat] || []).push(k));
+  while (spread.length < main.length) Object.keys(byCat).forEach(c => { const k = byCat[c].shift(); if (k) spread.push(k); });
+  return { lv, work, rest: L.rest, rounds, warm, main: spread, cool };
+}
+function planList(pl) {
+  const list = [];
+  pl.warm.forEach(k => list.push({ k, work: 30, rest: 5, tag: 'חימום' }));
+  for (let r = 1; r <= pl.rounds; r++) pl.main.forEach(k => list.push({ k, work: pl.work, rest: pl.rest, tag: pl.rounds > 1 ? `סבב ${r}/${pl.rounds}` : 'אימון' }));
+  pl.cool.forEach(k => list.push({ k, work: 30, rest: 5, tag: 'שחרור' }));
+  return list;
+}
+function planMinutes(pl) { return Math.round(planList(pl).reduce((t, x) => t + x.work + x.rest, 0) / 60); }
+
+function renderQuiz() {
+  const box = $('#quizbox');
+  if (qs.i >= QUIZ.length || (me.level && qs.i < 0)) return renderResult();
+  const Q = QUIZ[qs.i];
+  box.innerHTML = `<div class="qtop"><span class="qnum">שאלה ${qs.i + 1} מתוך ${QUIZ.length}</span><div class="qbar"><i style="width:${qs.i / QUIZ.length * 100}%"></i></div></div>
+    <div class="qq" key="${qs.i}"><span class="big-emoji" aria-hidden="true">${Q.e}</span><h3>${Q.q}</h3>
+    <div class="answers">${Q.a.map((a, j) => `<button type="button" data-j="${j}"><span class="dot">${'אבגד'[j]}</span>${a}</button>`).join('')}</div>
+    ${qs.i > 0 ? '<button class="qback" type="button" id="qback">→ לשאלה הקודמת</button>' : ''}</div>`;
+  requestAnimationFrame(() => { const bar = box.querySelector('.qbar i'); if (bar) bar.style.width = ((qs.i + .5) / QUIZ.length * 100) + '%'; });
+  box.querySelectorAll('.answers button').forEach(b => b.addEventListener('click', () => {
+    b.classList.add('picked'); beep(500 + qs.i * 90, .08);
+    box.querySelectorAll('.answers button').forEach(x => x.disabled = true);
+    qs.answers[qs.i] = +b.dataset.j;
+    setTimeout(() => { qs.i++; if (qs.i >= QUIZ.length) finishQuiz(); else renderQuiz(); }, reduce ? 0 : 380);
+  }));
+  const back = $('#qback'); if (back) back.addEventListener('click', () => { qs.i--; renderQuiz(); });
+}
+function finishQuiz() {
+  const score = qs.answers.slice(0, 5).reduce((a, b) => a + b, 0);
+  me.level = score <= 4 ? 1 : score <= 10 ? 2 : 3;
+  me.goal = QUIZ[5].goal[qs.answers[5]];
+  me.seed = 1;
+  store.set('me', me);
+  renderResult(true);
+  refreshPlan();
+  confetti();
+  beep(660, .15); setTimeout(() => beep(990, .3), 160);
+}
+let resultAnim = null;
+function renderResult(fresh) {
+  const box = $('#quizbox'), L = LEVELS[me.level], pl = makePlan();
+  box.style.setProperty('--lv', L.color);
+  const grp = (title, ks, extra) => `<div class="grp"><b>${title}</b>${ks.map((k, i) => `<span class="chip" style="animation-delay:${i * .05}s">${EX[k].emoji} ${EX[k].name}</span>`).join('')}${extra || ''}</div>`;
+  box.innerHTML = `<div class="result">
+    <div class="badge"><div><span>${L.emoji}</span>רמת ${L.name}</div></div>
+    <div>
+      <h3>${fresh ? 'הרמה שלך: ' : 'הרמה שלך כרגע: '}${L.name} ${L.emoji}</h3>
+      <p class="hint" style="margin:6px 0 0">${L.txt} המטרה: ${GOALS[me.goal].name}.</p>
+      <div class="levels" role="group" aria-label="שינוי רמה">${[1, 2, 3].map(n => `<button type="button" data-l="${n}" aria-pressed="${n === me.level}" style="--lv:${LEVELS[n].color}">${LEVELS[n].emoji} ${LEVELS[n].name}</button>`).join('')}</div>
+      <div class="plan">
+        ${grp('🌡️ חימום', pl.warm)}
+        ${grp('🔥 אימון' + (pl.rounds > 1 ? ` ×${pl.rounds}` : ''), pl.main)}
+        ${grp('🧘 שחרור', pl.cool)}
+      </div>
+      <p class="hint">${pl.work} שניות לכל תרגיל, ${pl.rest} שניות מנוחה · בערך ${planMinutes(pl)} דקות</p>
+      <div class="row-btns" style="justify-content:flex-start">
+        <button class="btn" type="button" id="q-go">▶ יוצאים לאימון שלי</button>
+        <button class="btn ghost" type="button" id="q-mix">🔀 תרגילים אחרים</button>
+        <button class="btn ghost" type="button" id="q-again">↺ עושים שוב את החידון</button>
+      </div>
+    </div></div>`;
+  box.querySelectorAll('.levels button').forEach(b => b.addEventListener('click', () => { me.level = +b.dataset.l; store.set('me', me); renderResult(); refreshPlan(); }));
+  $('#q-mix').addEventListener('click', () => { me.seed++; store.set('me', me); renderResult(); refreshPlan(); });
+  $('#q-again').addEventListener('click', () => { qs.i = 0; qs.answers = []; me.level = 0; renderQuiz(); });
+  $('#q-go').addEventListener('click', () => { if (W.on) stopW(); startW(); });
+}
+function refreshPlan() {
+  const pl = makePlan(), L = LEVELS[pl.lv];
+  $('#plan-meta').textContent = `${L.emoji} רמת ${L.name} · ${pl.main.length} תרגילים${pl.rounds > 1 ? ' × ' + pl.rounds + ' סבבים' : ''} · בערך ${planMinutes(pl)} דקות`;
+  $('#mine').innerHTML = me.level
+    ? `האימון שלך מוכן לפי החידון: חימום, ${pl.main.length} תרגילים ברמת ${L.name} ושחרור. <a href="#quiz">לשנות רמה</a>`
+    : `עוד לא עשית את החידון, אז זה אימון ברמה בינונית. <a href="#quiz">לחידון הרמה ←</a>`;
+}
+
 // circuit
 const W = { on: false, paused: false, list: [], idx: 0, phase: '', end: 0, left: 0, total: 0 };
 const ringLen = 263.9;
-function buildPlan() {
-  const A = AGES[age], list = [];
-  for (let r = 0; r < A.rounds; r++) ORDER.forEach(k => list.push(k));
-  return list;
-}
+function buildPlan() { return planList(makePlan()); }
 function setPhase(ph, secs) {
   W.phase = ph; W.dur = secs * 1000; W.end = performance.now() + W.dur; W.lastSec = null;
 }
@@ -1067,24 +1443,26 @@ function startW() {
   readyPhase();
 }
 function readyPhase() {
-  const k = W.list[W.idx];
+  const it = W.list[W.idx], k = it.k, prev = W.list[W.idx - 1];
   showHow(k);
+  current = k;
+  if (EX[k].cat !== tab) { tab = EX[k].cat; renderList(); }
   exlist.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === k));
   $('#ex-name').textContent = EX[k].name;
-  $('#phase').textContent = W.idx === 0 ? 'מתכוננים' : 'מנוחה · שותים מים 💧';
+  $('#phase').textContent = W.idx === 0 ? 'מתכוננים' : prev.rest > 5 ? 'מנוחה · שותים מים 💧' : 'מתחלפים';
   $('#next').textContent = 'הבא בתור: ' + EX[k].emoji + ' ' + EX[k].name;
   $('#t-lab').textContent = 'שניות';
   gymA.play(IDLE);
-  setPhase('ready', W.idx === 0 ? 5 : AGES[age].rest);
+  setPhase('ready', W.idx === 0 ? 5 : prev.rest);
 }
 function workPhase() {
-  const k = W.list[W.idx];
-  $('#phase').textContent = `תרגיל ${W.idx + 1}/${W.list.length} · ${EX[k].cue}`;
+  const it = W.list[W.idx], k = it.k;
+  $('#phase').textContent = `${it.tag} · ${W.idx + 1}/${W.list.length} · ${EX[k].cue}`;
   $('#next').textContent = '';
   gymA.play(EX[k]);
   bigText('יאללה!');
   beep(990, .25);
-  setPhase('work', AGES[age].work);
+  setPhase('work', it.work);
 }
 function bigText(t) {
   const b = $('#big'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
@@ -1174,12 +1552,7 @@ function swatches(id, arr, keyName, isText) {
     box.appendChild(b);
   });
 }
-function redrawThumbs() {
-  exlist.querySelectorAll('button').forEach(b => {
-    const ex = EX[b.dataset.ex];
-    makeRig(b.querySelector('svg')).draw(ex.frames[ex.frames.length > 2 ? 2 : 1], ex.facing);
-  });
-}
+function redrawThumbs() { renderList(); }
 swatches('#sw-skin', SKINS, 'skin');
 swatches('#sw-shirt', SHIRTS, 'shirt');
 swatches('#sw-hair', HAIRS, 'hair', true);
@@ -1190,6 +1563,9 @@ document.querySelectorAll('.block .card, .block h2, .fact, .flip').forEach(n => 
 
 setAge(age);
 show('jacks');
+qs.i = me.level ? QUIZ.length : 0;
+renderQuiz();
+refreshPlan();
 renderStreak();
 })();
 </script>
