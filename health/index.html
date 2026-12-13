@@ -288,6 +288,22 @@ section.block{padding:64px 0}
 .hello[hidden]{display:none}
 .hello .btn{padding:8px 14px;font-size:.95rem}
 @media (max-width:600px){.whead svg{width:84px;height:84px}.wbox{padding:16px 16px 20px}}
+/* intro slides */
+.slide{display:grid;gap:14px;padding:14px 0 6px;animation:slidein .45s cubic-bezier(.2,1.2,.4,1) both}
+.slide.back{animation-name:slideback}
+@keyframes slideback{from{opacity:0;transform:translateX(60px)}}
+.slide .stext{margin:0;font-size:clamp(1.1rem,2.6vw,1.3rem);font-weight:600;line-height:1.6}
+.slide .stext b{color:var(--lime)}
+.schips{display:flex;flex-wrap:wrap;gap:8px}
+.schips span{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--card2);box-shadow:inset 0 0 0 2px var(--line);font-weight:800;animation:popin .45s cubic-bezier(.3,1.5,.5,1) both}
+.schips span:nth-child(2){animation-delay:.08s}.schips span:nth-child(3){animation-delay:.16s}.schips span:nth-child(4){animation-delay:.24s}
+.snav{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.snav .dots{display:flex;gap:6px;margin-inline:auto}
+.snav .dots i{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.18);transition:all .3s}
+.snav .dots i.on{width:28px;background:var(--lime)}
+.skip{background:none;border:0;color:var(--muted);font-weight:700;text-decoration:underline;padding:8px 4px}
+.help{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--pink);color:#fff;font-weight:800}
+@media (max-width:720px){.help{padding:8px 11px;font-size:.95rem}.help span{display:none}}
 /* rig */
 .rig .limb{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rig .far{filter:brightness(.78)}
@@ -328,6 +344,7 @@ footer h3{color:var(--ink)}
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top"><i>⚡</i>יאללה זזים!<span>&nbsp;· אוכלים טוב, זזים בכיף</span></a>
+    <button class="help" type="button" id="help" aria-label="מה יש באתר?">❓<span> מה יש פה?</span></button>
     <nav class="nav" aria-label="ניווט">
       <a href="#missions">משימות</a>
       <a href="#food">אוכל</a>
@@ -1477,22 +1494,83 @@ function greet() {
   $('#hero-say').textContent = heroLines[hl][0];
 }
 let welcomeA = null, lastFocus = null;
-function openWelcome() {
-  inWelcome = true; lastFocus = document.activeElement;
-  const w = $('#welcome'); w.hidden = false;
-  document.body.style.overflow = 'hidden';
-  welcomeA = Animator($('#w-rig')); anims.push(welcomeA); welcomeA.play(WAVE);
-  $('#wslot').innerHTML = `<div class="wstart">
-    <ul><li><span>🎂</span>אומרים לי בני כמה אתם</li><li><span>💪</span>עונים על 6 שאלות קטנות</li><li><span>🎯</span>מקבלים אימון בדיוק בשבילכם!</li></ul>
-    <button class="btn" type="button" id="w-start">יאללה, מתחילים! 🚀</button></div>`;
-  $('#w-start').focus();
-  $('#w-start').addEventListener('click', () => {
-    $('#wslot').innerHTML = ''; $('#wslot').appendChild($('#quizbox'));
-    welcomeA.play(EX.jacks);
-    $('#w-sub').textContent = 'אין תשובה לא נכונה. עונים מה שבאמת 😊';
-    qs.i = -1; qs.answers = []; renderQuiz();
+const SLIDES = [
+  { e: '👋', t: 'היי! אני ג׳ט, המאמן שלכם', a: () => WAVE,
+    p: 'באתר <b>יאללה זזים!</b> לומדים לאכול טוב ולזוז בכיף. בלי ספרים ובלי משעמם: לוחצים, משחקים ומתאמנים. בואו אראה לכם מה יש פה!',
+    c: ['🎯 משימות', '🍽️ אוכל', '💧 מים', '🏋️ אימון', '😴 שינה'] },
+  { e: '🎯', t: 'משימות של היום', a: () => EX.jacks,
+    p: 'כל יום יש <b>5 משימות קטנות</b>, כמו לאכול ארוחת בוקר או לשתות מים. עשיתם משימה? מסמנים ✓ ורואים את העיגול מתמלא. מחר מתחילים מחדש!',
+    c: ['🍳 ארוחת בוקר', '💧 מים', '⚡ לזוז שעה', '🌙 לכבות מסך'] },
+  { e: '🍽️', t: 'משחקים עם אוכל', a: () => EX.punches,
+    p: 'בונים <b>צלחת אלופים</b>: לוחצים על אוכל והוא עף לצלחת. בודקים <b>כמה קוביות סוכר</b> יש בכל משקה. ומנחשים <b>נכון או לא נכון</b> על אוכל.',
+    c: ['🥦 בונים צלחת', '🧊 כמה סוכר?', '🤔 נכון או לא?'] },
+  { e: '💧', t: 'ממלאים את הבקבוק', a: () => EX.calf,
+    p: 'כל פעם ששותים כוס מים, <b>לוחצים על כוס</b>, והבקבוק מתמלא. כשהוא מלא, יש מסיבה 🎉',
+    c: ['🥤 לוחצים על כוס', '🍶 הבקבוק מתמלא', '🎉 מסיבה!'] },
+  { e: '🏋️', t: 'מתאמנים איתי בבית', a: () => EX.squat,
+    p: 'יש <b>25 תרגילים</b>. לוחצים על תרגיל, ואני מראה לכם בדיוק איך עושים אותו. לוחצים <b>"יוצאים לאימון"</b>, ואני מתאמן איתכם עם שעון. אפשר גם להחליף לי חולצה ותסרוקת 😎',
+    c: ['⭐ 25 תרגילים', '⏱️ שעון', '👕 מלבישים את ג׳ט'] },
+  { e: '😴', t: 'ישנים טוב', a: () => EX.stretch,
+    p: 'בלילה הגוף בונה את השרירים. פה תגלו <b>כמה שעות צריך לישון</b> ולמה מכבים מסכים לפני השינה.',
+    c: ['🛏️ כמה לישון', '📵 מכבים מסך'] },
+  { e: '🎂', t: 'ועכשיו, בואו נכיר!', a: () => PARTY, last: true,
+    p: 'תענו לי על <b>7 שאלות קטנות</b>: בני כמה אתם ומה אתם כבר יודעים לעשות. ואז אבנה לכם <b>אימון בדיוק ברמה שלכם</b>. אין תשובה לא נכונה!',
+    c: ['🎂 בני כמה?', '💪 מה אתם יודעים?', '🎯 אימון בשבילכם'] }
+];
+let tourOnly = false, slide = 0;
+function renderSlide(dir) {
+  const S = SLIDES[slide], lastOne = slide === SLIDES.length - 1;
+  const showSlides = tourOnly ? SLIDES.slice(0, -1) : SLIDES;
+  const isEnd = tourOnly ? slide === SLIDES.length - 2 : lastOne;
+  $('#w-title').textContent = S.e + ' ' + S.t;
+  $('#w-sub').textContent = `${slide + 1} מתוך ${showSlides.length}`;
+  welcomeA.play(S.a());
+  $('#wslot').innerHTML = `<div class="slide${dir < 0 ? ' back' : ''}">
+      <p class="stext">${S.p}</p>
+      <div class="schips">${S.c.map(c => `<span>${c}</span>`).join('')}</div>
+    </div>
+    <div class="snav">
+      ${slide > 0 ? '<button class="btn ghost" type="button" id="w-back">→ אחורה</button>' : ''}
+      <div class="dots" aria-hidden="true">${showSlides.map((x, i) => `<i class="${i === slide ? 'on' : ''}"></i>`).join('')}</div>
+      <button class="btn${isEnd ? ' pink' : ''}" type="button" id="w-next">${isEnd ? (tourOnly ? '🚀 יאללה לאתר!' : '🎯 יאללה לחידון!') : 'הבא ←'}</button>
+    </div>
+    ${!tourOnly && !isEnd ? '<button class="skip" type="button" id="w-skip">כבר מכירים? דלגו לחידון</button>' : ''}`;
+  $('#w-next').focus();
+  $('#w-next').addEventListener('click', () => {
+    if (isEnd) { tourOnly ? closeTour() : startWelcomeQuiz(); return; }
+    slide++; beep(620 + slide * 60, .06); renderSlide(1);
   });
+  if ($('#w-back')) $('#w-back').addEventListener('click', () => { slide--; renderSlide(-1); });
+  if ($('#w-skip')) $('#w-skip').addEventListener('click', startWelcomeQuiz);
 }
+function startWelcomeQuiz() {
+  inWelcome = true;
+  $('#wslot').innerHTML = ''; $('#wslot').appendChild($('#quizbox'));
+  welcomeA.play(EX.jacks);
+  $('#w-title').textContent = 'בואו נכיר! 🎂';
+  $('#w-sub').textContent = 'אין תשובה לא נכונה. עונים מה שבאמת 😊';
+  qs.i = -1; qs.answers = []; renderQuiz();
+}
+function showOverlay() {
+  lastFocus = document.activeElement;
+  $('#welcome').hidden = false;
+  document.body.style.overflow = 'hidden';
+  if (!welcomeA) { welcomeA = Animator($('#w-rig')); anims.push(welcomeA); }
+}
+function openWelcome() { tourOnly = false; slide = 0; showOverlay(); renderSlide(1); }
+function openTour() { if (inWelcome) return; tourOnly = true; slide = 0; showOverlay(); renderSlide(1); }
+function closeTour() {
+  $('#welcome').hidden = true; document.body.style.overflow = '';
+  if (welcomeA) { anims.splice(anims.indexOf(welcomeA), 1); welcomeA = null; }
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('#help').addEventListener('click', openTour);
+document.addEventListener('keydown', e => {
+  if ($('#welcome').hidden || inWelcome) return;
+  if (e.key === 'Escape' && tourOnly) closeTour();
+  if (e.key === 'ArrowLeft' && $('#w-next')) $('#w-next').click();
+  if (e.key === 'ArrowRight' && $('#w-back')) $('#w-back').click();
+});
 function closeWelcome(toTop) {
   inWelcome = false; store.set('onboarded', true);
   $('#quiz .wrap').appendChild($('#quizbox'));
@@ -1644,7 +1722,7 @@ swatches('#sw-shirt', SHIRTS, 'shirt');
 swatches('#sw-hair', HAIRS, 'hair', true);
 
 document.addEventListener('keydown', e => {
-  if (!inWelcome || e.key !== 'Tab') return;
+  if ($('#welcome').hidden || e.key !== 'Tab') return;
   const f = [...$('#welcome').querySelectorAll('button:not([disabled])')];
   if (!f.length) return;
   const first = f[0], last = f[f.length - 1];
