@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>כוח־על: אוכל טוב ואימון בבית לילדים ולנוער</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#130F3A">
+<meta name="description" content="אתר בריאות לילדים ולנוער: בונים צלחת מאוזנת, בודקים כמה סוכר יש במשקה, סופרים כוסות מים ומתאמנים בבית עם דמות מצוירת שמראה כל תרגיל.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Secular+One&display=swap">
+<style>
+:root{
+  --bg:#130F3A;--bg2:#1C1652;--card:#241D68;--card2:#2E2580;--line:#463BA6;
+  --ink:#F6F4FF;--muted:#BDB7EA;
+  --lime:#C6FF3D;--pink:#FF4FA3;--cyan:#3DE3FF;--orange:#FFA41C;--yellow:#FFE14D;--violet:#9B7BFF;
+  --display:"Secular One","Assistant",Arial,sans-serif;
+  --body:"Assistant","Arial Hebrew",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.08rem/1.55 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--cyan)}
+.wrap{width:min(1180px,calc(100% - 32px));margin-inline:auto}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(19,15,58,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.mark{font-family:var(--display);font-size:1.6rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mark i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--bg);transform:rotate(-8deg)}
+.nav{display:flex;gap:6px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;background:rgba(255,255,255,.06)}
+.nav a:hover{background:rgba(255,255,255,.14)}
+@media (max-width:720px){.nav a{padding:8px 11px;font-size:.95rem}.mark span{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:48px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem)}
+.hero h1 b{font-weight:400;background:linear-gradient(90deg,var(--lime),var(--cyan) 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.3rem;color:var(--muted);max-width:34ch;margin:16px 0 22px}
+.age-q{font-weight:800;font-size:1.15rem;margin:0 0 10px}
+.ages{display:flex;flex-wrap:wrap;gap:10px}
+.ages button{border:0;border-radius:18px;padding:12px 18px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-weight:800;font-size:1.1rem;transition:transform .15s}
+.ages button small{display:block;font-weight:600;font-size:.85rem;color:var(--muted)}
+.ages button:hover{transform:translateY(-3px)}
+.ages button[aria-pressed=true]{background:var(--lime);color:var(--bg);box-shadow:0 8px 0 -2px #7FB400}
+.ages button[aria-pressed=true] small{color:#2A3A00}
+.hero-stage{position:relative;aspect-ratio:1/1;max-width:460px;justify-self:center;width:100%}
+.hero-stage .rig{position:absolute;inset:6% 6% 0}
+.burst{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(155,123,255,.18) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite;mask:radial-gradient(circle,#000 40%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%)}
+.halo{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(61,227,255,.35),transparent 65%)}
+.orbit{position:absolute;inset:0;animation:spin 26s linear infinite}
+.orbit span{position:absolute;font-size:2.4rem;animation:spin 26s linear infinite reverse;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.orbit span:nth-child(1){top:2%;left:44%}
+.orbit span:nth-child(2){top:44%;left:0}
+.orbit span:nth-child(3){top:44%;right:0}
+.orbit span:nth-child(4){bottom:4%;left:16%}
+.orbit span:nth-child(5){bottom:4%;right:16%}
+.orbit span:nth-child(6){top:12%;right:12%}
+.bubble{position:absolute;top:6%;inset-inline-start:2%;background:#fff;color:var(--bg);font-weight:800;padding:10px 16px;border-radius:20px 20px 20px 4px;box-shadow:0 10px 20px rgba(0,0,0,.25);animation:bob 3s ease-in-out infinite;max-width:15ch;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-stage{max-width:360px;order:-1}}
+
+/* stats strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.fact{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--line)}
+.fact b{display:block;text-align:right;font-family:var(--display);font-size:2rem;line-height:1}
+.fact:nth-child(1) b{color:var(--lime)}.fact:nth-child(2) b{color:var(--cyan)}.fact:nth-child(3) b{color:var(--pink)}.fact:nth-child(4) b{color:var(--yellow)}
+.fact span{color:var(--muted);font-weight:600}
+.hero .facts{grid-template-columns:repeat(4,1fr)}
+@media (max-width:720px){.hero .facts{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section.block{padding:64px 0}
+.kicker{display:inline-block;font-weight:800;letter-spacing:.02em;padding:6px 14px;border-radius:999px;background:rgba(198,255,61,.14);color:var(--lime);margin-bottom:12px}
+.block h2{font-size:clamp(2rem,4.6vw,3.3rem);margin-bottom:10px}
+.block .sub{color:var(--muted);font-size:1.18rem;max-width:62ch;margin:0 0 28px}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:inset 0 0 0 1px var(--line)}
+.card h3{font-size:1.6rem;margin-bottom:6px}
+.card .hint{color:var(--muted);margin:0 0 14px}
+.btn{border:0;border-radius:16px;padding:12px 20px;font-weight:800;font-size:1.05rem;background:var(--lime);color:var(--bg);box-shadow:0 6px 0 -1px #7FB400;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 -1px #7FB400}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 6px 0 -1px #B3196A}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* missions */
+.missions{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:2.2rem;line-height:1}
+.ring .num small{display:block;font-family:var(--body);font-size:.9rem;color:var(--muted);font-weight:700}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.mlist label{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card2);cursor:pointer;font-weight:700;transition:transform .15s,background .2s}
+.mlist label:hover{transform:translateY(-2px)}
+.mlist input{appearance:none;flex:none;width:30px;height:30px;border-radius:10px;border:2px solid var(--muted);display:grid;place-items:center;margin:0}
+.mlist input:checked{background:var(--lime);border-color:var(--lime)}
+.mlist input:checked::after{content:"✓";color:var(--bg);font-weight:900}
+.mlist label:has(input:checked){background:#33407A}
+.mlist label:has(input:checked) span{text-decoration:line-through;text-decoration-color:var(--lime);text-decoration-thickness:3px}
+@media (max-width:640px){.missions{grid-template-columns:1fr;justify-items:center}}
+
+/* food: plate game */
+.food-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.food-grid>*,.gym>*{min-width:0}
+@media (max-width:960px){.food-grid{grid-template-columns:1fr}}
+.table{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 0 6px}
+.plate{position:relative;width:min(330px,78vw);aspect-ratio:1/1;flex:none}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.plate .item,.bowl .item{position:absolute;font-size:2.1rem;line-height:1;transform:translate(-50%,-50%);animation:pop .4s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(0)}}
+.side{display:flex;flex-direction:column;gap:14px;align-items:center}
+.bowl{position:relative;width:130px;height:96px}
+.bowl svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:600px){.side{flex-direction:row;flex-wrap:wrap;justify-content:center}.side p{width:auto}}
+.side p{margin:0;font-weight:700;color:var(--muted);font-size:.95rem}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.tray button{border:0;border-radius:16px;background:var(--card2);padding:8px 10px 6px;min-width:76px;display:grid;justify-items:center;gap:2px;font-weight:700;font-size:.85rem;transition:transform .15s}
+.tray button span{font-size:1.9rem;line-height:1.1}
+.tray button:hover{transform:translateY(-4px) rotate(-3deg)}
+.tray button.oops{animation:shake .45s}
+.tray button[data-z=treat]{box-shadow:inset 0 0 0 2px rgba(255,79,163,.55)}
+@keyframes shake{20%,60%{transform:translateX(-6px) rotate(-6deg)}40%,80%{transform:translateX(6px) rotate(6deg)}}
+.meter{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.meter span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:800;color:var(--muted);transition:all .3s}
+.meter span.on{background:var(--lime);color:var(--bg);transform:scale(1.06)}
+.say{min-height:3.2em;margin:14px 0 0;text-align:center;font-weight:800;font-size:1.1rem}
+.say.good{color:var(--lime)}.say.warn{color:var(--pink)}
+.row-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.flyer{position:fixed;z-index:60;font-size:2.1rem;line-height:1;pointer-events:none;transform:translate(-50%,-50%)}
+
+/* sugar */
+.sugar{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end}
+.glass{position:relative;width:150px;height:200px;margin-inline:auto}
+.glass svg{position:absolute;inset:0;width:100%;height:100%}
+.cubes{position:absolute;left:22px;right:22px;bottom:16px;display:flex;flex-wrap:wrap-reverse;gap:4px;justify-content:center;align-content:flex-start}
+.cube{width:22px;height:22px;border-radius:4px;background:#fff;box-shadow:inset -3px -3px 0 #D9D9F0;animation:drop .55s cubic-bezier(.4,0,.6,1.4) both}
+@keyframes drop{from{transform:translateY(-190px) rotate(40deg);opacity:0}30%{opacity:1}}
+.drinks{display:flex;flex-wrap:wrap;gap:8px}
+.drinks button{border:0;border-radius:14px;padding:8px 12px;background:var(--card2);font-weight:800;display:flex;gap:6px;align-items:center}
+.drinks button[aria-pressed=true]{background:var(--cyan);color:var(--bg)}
+.sugar-out{font-size:1.15rem;font-weight:700;min-height:4.8em}
+.sugar-out b{font-family:var(--display);font-weight:400;font-size:2rem;color:var(--yellow)}
+.note{color:var(--muted);font-size:.95rem;margin:10px 0 0}
+@media (max-width:520px){.sugar{grid-template-columns:1fr}}
+
+/* myths */
+.myths{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px}
+.flip{perspective:900px;border:0;background:none;padding:0;min-height:190px;text-align:start}
+.flip .in{position:relative;display:block;height:100%;min-height:190px;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:22px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:8px}
+.flip .f{background:linear-gradient(140deg,var(--violet),#5B3FD9);font-weight:800;font-size:1.25rem;justify-content:space-between}
+.flip .f small{font-weight:700;font-size:.9rem;opacity:.85}
+.flip .b{transform:rotateY(180deg);background:#fff;color:var(--bg);font-weight:600}
+.flip .b strong{font-family:var(--display);font-weight:400;font-size:1.5rem}
+.flip .b.yes strong{color:#2E9B00}.flip .b.no strong{color:#D61F78}
+
+/* water */
+.water{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.jug{position:relative;width:170px;height:240px}
+.jug svg{width:100%;height:100%}
+.wave{animation:wave 2.2s linear infinite}
+@keyframes wave{to{transform:translateX(-120px)}}
+.cups{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cups button{width:52px;height:62px;border:0;padding:0;background:none;transition:transform .15s}
+.cups button:hover{transform:translateY(-3px)}
+.cups svg{width:100%;height:100%}
+.water-big{font-family:var(--display);font-size:2.6rem;line-height:1}
+.water-big span{color:var(--cyan)}
+@media (max-width:620px){.water{grid-template-columns:1fr;justify-items:center;text-align:center}.cups{justify-content:center}}
+
+/* workout */
+.gym{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+@media (max-width:960px){.gym{grid-template-columns:1fr}}
+.stage{position:relative;border-radius:30px;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#3A2EA0,#1A1450 70%);box-shadow:inset 0 0 0 1px var(--line);aspect-ratio:4/3.3}
+.stage .rays{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.06) 0 8deg,transparent 8deg 16deg);animation:spin 60s linear infinite}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#2A2178,#1C1655);border-top:3px solid rgba(198,255,61,.5)}
+.stage .floor::before{content:"";position:absolute;left:24%;right:24%;top:20%;height:30%;border-radius:12px;background:repeating-linear-gradient(90deg,#FF4FA3 0 22px,#E0368A 22px 44px);opacity:.75;transform:perspective(200px) rotateX(55deg)}
+.stage .rig{position:absolute;left:50%;bottom:0;width:min(78%,560px);height:100%;transform:translateX(-50%)}
+.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.hud .name{background:rgba(19,15,58,.75);border-radius:18px;padding:10px 16px;backdrop-filter:blur(6px)}
+.hud .name small{display:block;color:var(--lime);font-weight:800}
+.hud .name b{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,3vw,2rem)}
+.timer{position:relative;width:96px;height:96px;flex:none}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:2rem;line-height:1;text-align:center}
+.timer .t small{display:block;font-family:var(--body);font-size:.75rem;font-weight:800;color:var(--muted)}
+.big{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:clamp(5rem,16vw,9rem);color:var(--lime);text-shadow:0 8px 0 rgba(0,0,0,.3);pointer-events:none}
+.big.go{animation:zoom .9s ease-out both}
+@keyframes zoom{from{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}to{transform:scale(1.4);opacity:0}}
+.next{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(19,15,58,.8);padding:8px 16px;border-radius:999px;font-weight:800;white-space:nowrap}
+.next:empty{display:none}
+.pbar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);margin:14px 0 10px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--cyan));border-radius:inherit;transition:width .4s}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls .meta{margin-inline-start:auto;color:var(--muted);font-weight:700}
+.howto{margin-top:16px}
+.howto h3{font-size:1.4rem;display:flex;gap:10px;align-items:center}
+.howto ol{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:4px}
+.howto li::marker{color:var(--lime);font-weight:800}
+.howto .safe{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,164,28,.14);color:#FFD08A;font-weight:700}
+.exlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.exlist button{position:relative;border:0;border-radius:20px;background:var(--card2);padding:8px 8px 10px;display:grid;justify-items:center;font-weight:800;text-align:center;transition:transform .15s,box-shadow .15s}
+.exlist button:hover{transform:translateY(-3px)}
+.exlist button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--lime);background:#3A3195}
+.exlist svg{width:100%;height:92px}
+.exlist small{color:var(--muted);font-weight:700}
+.dresser{margin-top:16px;display:grid;gap:10px}
+.dresser .lab{font-weight:800;font-size:.95rem;color:var(--muted)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw button[aria-pressed=true]{border-color:#fff;transform:scale(1.12)}
+.sw.txt button{width:auto;height:auto;border-radius:12px;padding:6px 12px;background:var(--card2);border:2px solid transparent;font-weight:800}
+.sw.txt button[aria-pressed=true]{border-color:var(--lime);transform:none}
+.streak{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:800}
+.streak b{font-family:var(--display);font-weight:400;font-size:1.8rem;color:var(--orange)}
+
+/* rig */
+.rig .limb{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rig .far{filter:brightness(.78)}
+.rig .eye{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+/* sleep */
+.sleep{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.sleep{grid-template-columns:1fr}}
+.sleep .card{position:relative;overflow:hidden}
+.sleep .icon{font-size:2.6rem;display:inline-block;animation:bob 3s ease-in-out infinite}
+.sleep .card b.v{display:block;font-family:var(--display);font-weight:400;font-size:2.2rem;color:var(--cyan);margin:6px 0}
+.zz{position:absolute;top:16px;left:18px;font-family:var(--display);color:var(--violet)}
+.zz span{position:absolute;animation:zz 3s ease-in infinite;opacity:0}
+.zz span:nth-child(2){animation-delay:1s;font-size:1.3em}.zz span:nth-child(3){animation-delay:2s;font-size:1.6em}
+@keyframes zz{0%{transform:translate(0,20px);opacity:0}30%{opacity:1}100%{transform:translate(-26px,-30px);opacity:0}}
+
+footer{padding:40px 0 60px;color:var(--muted)}
+footer .card{background:var(--bg2)}
+footer h3{color:var(--ink)}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,140%);z-index:70;background:#fff;color:var(--bg);font-weight:800;padding:12px 20px;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.confetti{position:fixed;top:-20px;z-index:80;width:10px;height:16px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1)}
+.reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top"><i>⚡</i>כוח־על<span>&nbsp;· בריאות לילדים ולנוער</span></a>
+    <nav class="nav" aria-label="ניווט">
+      <a href="#missions">משימות</a>
+      <a href="#food">אוכל</a>
+      <a href="#water">שתייה</a>
+      <a href="#gym">אימון</a>
+      <a href="#sleep">שינה</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>להיות <b>חזקים</b>,<br>לאכול <b>טעים</b></h1>
+      <p class="lead">בונים צלחת, סופרים כוסות מים ומתאמנים בסלון עם ג׳ט, המאמן המצויר שמראה כל תרגיל.</p>
+      <p class="age-q" id="age-q">בן או בת כמה את/ה?</p>
+      <div class="ages" role="group" aria-labelledby="age-q">
+        <button type="button" data-age="young" data-label="6–9"><span dir="ltr">6–9</span><small>מתחילים</small></button>
+        <button type="button" data-age="mid" data-label="10–13"><span dir="ltr">10–13</span><small>מתקדמים</small></button>
+        <button type="button" data-age="teen" data-label="14–18"><span dir="ltr">14–18</span><small>אלופים</small></button>
+      </div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="burst"></div><div class="halo"></div>
+      <div class="orbit"><span>🥦</span><span>🍓</span><span>💧</span><span>🍌</span><span>🥕</span><span>⚽</span></div>
+      <div class="bubble" id="hero-say">היי! אני ג׳ט 👋</div>
+      <svg class="rig" id="hero-rig" viewBox="0 0 300 300"></svg>
+    </div>
+  </div>
+  <div class="wrap facts">
+    <div class="fact"><b>60</b><span>דקות של תנועה כל יום</span></div>
+    <div class="fact"><b id="f-water" dir="ltr">8</b><span>כוסות מים ביום</span></div>
+    <div class="fact"><b>½</b><span>מהצלחת ירקות</span></div>
+    <div class="fact"><b id="f-sleep" dir="ltr">9–12</b><span>שעות שינה בלילה</span></div>
+  </div>
+</section>
+
+<section class="block" id="missions">
+  <div class="wrap">
+    <span class="kicker">אתגר יומי</span>
+    <h2>המשימות של היום</h2>
+    <p class="sub">מסמנים כל משימה שעשיתם. מחר מתחילים מאפס.</p>
+    <div class="card missions">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>
+          <circle id="m-ring" cx="60" cy="60" r="50" fill="none" stroke="url(#mg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .6s"/>
+          <defs><linearGradient id="mg"><stop offset="0" stop-color="#C6FF3D"/><stop offset="1" stop-color="#3DE3FF"/></linearGradient></defs>
+        </svg>
+        <div class="num"><div><span id="m-count">0</span>/5<small>הושלמו</small></div></div>
+      </div>
+      <ul class="mlist" id="mlist"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="food">
+  <div class="wrap">
+    <span class="kicker">🍽️ אוכל</span>
+    <h2>בונים צלחת של אלופים</h2>
+    <p class="sub">חצי צלחת ירקות, רבע דגנים מלאים, רבע חלבון, פרי בצד ומים לשתייה. לוחצים על אוכל והוא קופץ למקום שלו בצלחת.</p>
+    <div class="food-grid">
+      <div class="card">
+        <div class="table">
+          <div class="plate" id="plate">
+            <svg viewBox="0 0 300 300" aria-hidden="true">
+              <defs><radialGradient id="pg" cx="50%" cy="45%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E4E1F7"/></radialGradient></defs>
+              <circle cx="150" cy="150" r="146" fill="#CFC9F2"/>
+              <circle cx="150" cy="150" r="128" fill="url(#pg)"/>
+              <path d="M150 22a128 128 0 0 1 0 256z" fill="#7BDB46" opacity=".22"/>
+              <path d="M150 22a128 128 0 0 0-128 128h128z" fill="#FFA41C" opacity=".22"/>
+              <path d="M22 150a128 128 0 0 0 128 128V150z" fill="#FF4FA3" opacity=".2"/>
+              <path d="M150 22v256M22 150h128" stroke="#C4BFE6" stroke-width="3"/>
+              <g font-family="Assistant, Arial" font-weight="800" font-size="15" fill="#4A3F8F" text-anchor="middle" opacity=".7">
+                <text x="214" y="152">ירקות</text>
+                <text x="88" y="98">דגנים מלאים</text>
+                <text x="88" y="212">חלבון</text>
+              </g>
+            </svg>
+          </div>
+          <div class="side">
+            <div class="bowl" id="bowl">
+              <svg viewBox="0 0 130 96" aria-hidden="true"><path d="M6 40h118c0 30-26 52-59 52S6 70 6 40z" fill="#3DE3FF"/><ellipse cx="65" cy="40" rx="59" ry="10" fill="#1FA9C4"/></svg>
+            </div>
+            <p>קערת פירות</p>
+            <svg width="54" height="70" viewBox="0 0 54 70" aria-hidden="true"><path d="M4 6h46l-5 60H9z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="3"/><path d="M7 24h40l-3.5 40H10.5z" fill="#3DE3FF" opacity=".8"/></svg>
+            <p>ומים לשתייה</p>
+          </div>
+        </div>
+        <div class="meter" aria-live="polite">
+          <span data-m="veg">🥦 ירקות</span><span data-m="grain">🍞 דגנים</span><span data-m="prot">🥚 חלבון</span><span data-m="fruit">🍓 פרי</span>
+        </div>
+        <p class="say" id="say" aria-live="polite">בחרו אוכל מהמגש 👇</p>
+        <div class="tray" id="tray"></div>
+        <div class="row-btns"><button class="btn ghost" type="button" id="clear-plate">צלחת חדשה</button></div>
+      </div>
+
+      <div class="card">
+        <h3>כמה סוכר יש בזה? 🧊</h3>
+        <p class="hint">בוחרים משקה ורואים כמה קוביות סוכר נופלות לכוס. כל קובייה היא בערך 4 גרם.</p>
+        <div class="drinks" id="drinks" role="group" aria-label="משקאות"></div>
+        <div class="sugar" style="margin-top:16px">
+          <div class="glass">
+            <svg viewBox="0 0 150 200" aria-hidden="true">
+              <path d="M10 6h130l-14 186H24z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linejoin="round"/>
+              <path id="drink-fill" d="M17 60h116l-10 128H27z" fill="#3DE3FF" opacity=".25" style="transition:fill .4s"/>
+            </svg>
+            <div class="cubes" id="cubes"></div>
+          </div>
+          <div class="sugar-out" id="sugar-out" aria-live="polite">בחרו משקה למעלה.</div>
+        </div>
+        <p class="note">לילדים ולנוער ממליצים על פחות מ־25 גרם סוכר מוסף ביום כולו, שזה בערך 6 קוביות. המספרים כאן הם בערך, לפי תוויות נפוצות.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.9rem;margin-top:44px">נכון או מיתוס? 🤔</h3>
+    <p class="sub" style="margin-bottom:0">לוחצים על כרטיס כדי להפוך אותו.</p>
+    <div class="myths" id="myths"></div>
+  </div>
+</section>
+
+<section class="block" id="water">
+  <div class="wrap">
+    <span class="kicker">💧 שתייה</span>
+    <h2>ממלאים את הבקבוק</h2>
+    <p class="sub">הגוף שלנו בערך שני שלישים מים. שותים לאורך כל היום, ועוד יותר כשחם או כשמתאמנים.</p>
+    <div class="card water">
+      <div class="jug">
+        <svg viewBox="0 0 170 240" aria-hidden="true">
+          <defs><clipPath id="jc"><path d="M40 30h90v12c18 10 26 26 26 46v132c0 8-6 14-14 14H28c-8 0-14-6-14-14V88c0-20 8-36 26-46z"/></clipPath></defs>
+          <path d="M40 30h90v12c18 10 26 26 26 46v132c0 8-6 14-14 14H28c-8 0-14-6-14-14V88c0-20 8-36 26-46z" fill="rgba(255,255,255,.07)"/>
+          <g clip-path="url(#jc)">
+            <g id="jug-water" style="transition:transform .8s cubic-bezier(.3,1.3,.5,1)" transform="translate(0,240)">
+              <path class="wave" d="M0 10q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0v260H0z" fill="#3DE3FF"/>
+              <path class="wave" style="animation-duration:3.4s;opacity:.5" d="M0 14q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0v260H0z" fill="#9FF2FF"/>
+            </g>
+          </g>
+          <path d="M40 30h90v12c18 10 26 26 26 46v132c0 8-6 14-14 14H28c-8 0-14-6-14-14V88c0-20 8-36 26-46z" fill="none" stroke="#fff" stroke-width="4"/>
+          <rect x="34" y="10" width="102" height="22" rx="8" fill="#FF4FA3"/>
+          <path d="M34 120h18M34 160h18M34 200h18" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="water-big"><span id="w-now">0</span> / <span id="w-goal">8</span> כוסות</div>
+        <p class="hint" id="w-hint" style="margin:6px 0 0">לוחצים על כוס כל פעם ששותים.</p>
+        <div class="cups" id="cups"></div>
+        <div class="row-btns" style="justify-content:flex-start"><button class="btn ghost" type="button" id="w-reset">מאפסים</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="gym">
+  <div class="wrap">
+    <span class="kicker">🏋️ אימון בבית</span>
+    <h2>מתאמנים עם ג׳ט</h2>
+    <p class="sub">לא צריך מכשירים, רק קצת מקום בסלון. בוחרים תרגיל כדי לראות איך עושים אותו, או לוחצים על "יוצאים לאימון" לסבב מלא עם טיימר.</p>
+    <div class="gym">
+      <div>
+        <div class="stage" id="stage">
+          <div class="rays"></div>
+          <div class="floor"></div>
+          <svg class="rig" id="gym-rig" viewBox="0 0 300 300" role="img" aria-label="ג׳ט מדגים את התרגיל"></svg>
+          <div class="hud">
+            <div class="name"><small id="phase">תצוגה</small><b id="ex-name">קפיצות פיסוק</b></div>
+            <div class="timer">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="rgba(19,15,58,.75)" stroke="rgba(255,255,255,.12)" stroke-width="9"/>
+                <circle id="t-ring" cx="50" cy="50" r="42" fill="none" stroke="#C6FF3D" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="0"/>
+              </svg>
+              <div class="t"><div><span id="t-num">0</span><small id="t-lab">חזרות</small></div></div>
+            </div>
+          </div>
+          <div class="big" id="big" aria-live="assertive"></div>
+          <div class="next" id="next"></div>
+        </div>
+        <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+        <div class="controls">
+          <button class="btn" type="button" id="go">▶ יוצאים לאימון</button>
+          <button class="btn ghost" type="button" id="pause" hidden>⏸ הפסקה</button>
+          <button class="btn ghost" type="button" id="skip" hidden>⏭ דלגו</button>
+          <button class="btn ghost" type="button" id="stop" hidden>■ סיום</button>
+          <button class="btn ghost" type="button" id="sound" aria-pressed="true">🔊 צלילים</button>
+          <span class="meta" id="plan-meta"></span>
+        </div>
+        <div class="card howto">
+          <h3><span id="how-emoji">⭐</span><span id="how-title">איך עושים?</span></h3>
+          <ol id="how-steps"></ol>
+          <p class="safe" id="how-safe"></p>
+        </div>
+      </div>
+      <aside>
+        <div class="card">
+          <h3>התרגילים</h3>
+          <p class="hint">לוחצים כדי לראות את ג׳ט עושה את התרגיל.</p>
+          <div class="exlist" id="exlist"></div>
+          <div class="dresser">
+            <span class="lab">להלביש את ג׳ט</span>
+            <div class="sw" id="sw-skin" role="group" aria-label="צבע עור"></div>
+            <div class="sw" id="sw-shirt" role="group" aria-label="צבע חולצה"></div>
+            <div class="sw txt" id="sw-hair" role="group" aria-label="תסרוקת"></div>
+          </div>
+          <div class="streak"><b id="streak">0</b><span>ימים ברצף של אימונים 🔥</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sleep">
+  <div class="wrap">
+    <span class="kicker">🌙 מנוחה</span>
+    <h2>השרירים גדלים בזמן השינה</h2>
+    <p class="sub">אימון ואוכל טוב עובדים הכי טוב עם שינה טובה. בלילה הגוף מתקן את השרירים והמוח מסדר את מה שלמדנו.</p>
+    <div class="sleep">
+      <div class="card"><div class="zz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div><span class="icon">😴</span><h3>כמה לישון?</h3><b class="v" id="s-hours"><span dir="ltr">9–12</span> שעות</b><p class="hint">כל לילה, גם בסופ"ש. עוזר להתרכז, לגדול ולהיות במצב רוח טוב.</p></div>
+      <div class="card"><span class="icon" style="animation-delay:.5s">📵</span><h3>מסכים כבויים</h3><b class="v">שעה לפני</b><p class="hint">האור של הטלפון אומר למוח שעוד יום. ספר, מוזיקה רגועה או מקלחת חמה עוזרים להירדם.</p></div>
+      <div class="card"><span class="icon" style="animation-delay:1s">⚽</span><h3>לזוז בחוץ</h3><b class="v">60 דקות</b><p class="hint">משחק בחצר, אופניים, ריקוד או כדורגל: כל תנועה נחשבת, ואפשר לחלק אותה לאורך היום.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="card">
+      <h3>חשוב לדעת 💛</h3>
+      <p>כל גוף שונה, וכל גוף צריך אוכל כדי לגדול. לא סופרים קלוריות ולא עושים דיאטה לבד: אוכלים מגוון, ומקשיבים לגוף כשהוא רעב ושבע.</p>
+      <p>באימון: מתחממים לפני, שותים מים, ואם משהו כואב, עוצרים. מי שיש לו בעיה רפואית מתייעץ קודם עם רופא. האתר נותן מידע כללי ולא מחליף רופא, דיאטנית או מאמן.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('koach-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('koach-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+let toastT;
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); };
+const confetti = () => {
+  if (reduce) return;
+  const cols = ['#C6FF3D', '#3DE3FF', '#FF4FA3', '#FFE14D', '#FFA41C', '#9B7BFF'];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('i');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = cols[i % cols.length];
+    c.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+    c.style.setProperty('--r', (Math.random() * 1080 - 540) + 'deg');
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+    c.style.animationDelay = Math.random() * .4 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4200);
+  }
+};
+
+/* ---------- ages ---------- */
+const AGES = {
+  young: { water: 6, waterTxt: '5–6', sleep: '9–12', work: 20, rest: 15, rounds: 1 },
+  mid:   { water: 8, waterTxt: '7–8', sleep: '9–12', work: 30, rest: 15, rounds: 2 },
+  teen:  { water: 9, waterTxt: '8–10', sleep: '8–10', work: 40, rest: 20, rounds: 2 }
+};
+let age = store.get('age', 'mid');
+if (!AGES[age]) age = 'mid';
+
+/* ---------- the rig: a cartoon character drawn from joint angles ---------- */
+const R = Math.PI / 180;
+const LEN = { torso: 58, ua: 30, fa: 28, th: 38, sh: 38, head: 23 };
+const GROUND = 272, CX = 150;
+const BASE = { t: 0, h: 0, la1: -8, la2: -4, ra1: 8, ra2: 4, ll1: -3, ll2: -3, rl1: 3, rl2: 3, lift: 0 };
+const P = o => Object.assign({}, BASE, o);
+const seg = (p, a, l) => [p[0] + Math.sin(a * R) * l, p[1] + Math.cos(a * R) * l];
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+const SKINS = ['#FFD9B8', '#F1B98A', '#C98A5A', '#8D5A3B', '#5E3A26'];
+const SHIRTS = ['#C6FF3D', '#FF4FA3', '#3DE3FF', '#FFA41C', '#9B7BFF'];
+const HAIRS = [['short', 'קצר'], ['pony', 'קוקו'], ['curly', 'מתולתל'], ['spiky', 'קוצים']];
+const look = Object.assign({ skin: 1, shirt: 0, hair: 'short' }, store.get('look', {}));
+const hairColor = () => ['#2B1B12', '#2B1B12', '#1A1010', '#120A08', '#0E0808'][look.skin] || '#2B1B12';
+
+function headSVG(facing) {
+  const hc = hairColor();
+  const side = facing !== 0;
+  let back = '', top = '';
+  const hs = look.hair;
+  if (hs === 'pony') back = side
+    ? `<circle cx="-24" cy="-2" r="10" fill="${hc}"/><path d="M-30 2q-14 14-6 30q4-14 10-24z" fill="${hc}"/>`
+    : `<circle cx="0" cy="-26" r="10" fill="${hc}"/>`;
+  if (hs === 'curly') top = side
+    ? [[-18,-14],[-8,-21],[4,-22],[14,-17],[-22,-2],[-20,8]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${hc}"/>`).join('')
+    : [[-18,-12],[-8,-20],[4,-21],[15,-14],[-22,0],[22,-1]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${hc}"/>`).join('');
+  else if (hs === 'spiky') top = side
+    ? `<path d="M-24 4l-6-12 8 1-4-14 10 6 0-14 9 10 4-12 6 12 8-6-2 12C10-14-6-12-12 4z" fill="${hc}"/>`
+    : `<path d="M-23 -2l-8-16 10 4-2-14 10 8 4-14 6 13 8-12 2 14 10-6-6 16C12-16-12-16-23-2z" fill="${hc}"/>`;
+  else top = side
+    ? `<path d="M-23 6C-28-24 16-32 24-6C12-15-4-12-10 4z" fill="${hc}"/>`
+    : `<path d="M-23 0C-25-30 25-30 23 0C14-15-14-15-23 0z" fill="${hc}"/>`;
+  const skin = SKINS[look.skin];
+  const face = side
+    ? `<circle cx="-5" cy="3" r="5" fill="${skin}" style="filter:brightness(.9)"/>
+       <ellipse class="eye" cx="7" cy="-1" rx="2.6" ry="3.6" fill="#1A1030"/><ellipse class="eye" cx="16" cy="-1" rx="2.2" ry="3.2" fill="#1A1030"/>
+       <circle cx="10" cy="8" r="4" fill="#FF7BA8" opacity=".45"/>
+       <path d="M9 10q6 5 12-1" fill="none" stroke="#1A1030" stroke-width="2.4" stroke-linecap="round"/>`
+    : `<ellipse class="eye" cx="-8" cy="-1" rx="2.8" ry="3.8" fill="#1A1030"/><ellipse class="eye" cx="8" cy="-1" rx="2.8" ry="3.8" fill="#1A1030"/>
+       <circle cx="-14" cy="7" r="4" fill="#FF7BA8" opacity=".45"/><circle cx="14" cy="7" r="4" fill="#FF7BA8" opacity=".45"/>
+       <path d="M-7 8q7 7 14 0" fill="none" stroke="#1A1030" stroke-width="2.4" stroke-linecap="round"/>`;
+  return back + `<circle r="${LEN.head}" fill="${skin}"/>` + top + face +
+    `<rect x="${side ? -18 : -23}" y="-12" width="${side ? 40 : 46}" height="6" rx="3" fill="${SHIRTS[look.shirt]}" opacity=".95"/>`;
+}
+
+function makeRig(svg, opts = {}) {
+  svg.innerHTML = '';
+  const shadow = el('ellipse', { cx: CX, cy: GROUND + 2, rx: 46, ry: 8, fill: 'rgba(0,0,0,.28)' }, svg);
+  const g = el('g', {}, svg);
+  const far = el('g', { class: 'far' }, g);
+  const parts = {};
+  const limbSet = (parent, key, kind) => {
+    const w = kind === 'arm' ? 11 : 12;
+    parts[key] = {
+      skin: el('path', { class: 'limb', 'stroke-width': w }, parent),
+      cloth: el('path', { class: 'limb', 'stroke-width': kind === 'arm' ? 14 : 17 }, parent),
+      end: kind === 'arm' ? el('circle', { r: 6.5 }, parent) : el('path', { class: 'limb', 'stroke-width': 11, stroke: '#fff' }, parent),
+      sole: kind === 'leg' ? el('path', { class: 'limb', 'stroke-width': 4 }, parent) : null,
+      kind
+    };
+  };
+  limbSet(far, 'll', 'leg');
+  limbSet(far, 'la', 'arm');
+  const torso = el('path', { class: 'limb', 'stroke-width': 28 }, g);
+  const bolt = el('path', { d: 'M3 -14l-8 12h6l-4 12 10-15h-6l4-9z', fill: '#130F3A', opacity: .55 }, g);
+  const shorts = el('circle', { r: 15 }, g);
+  limbSet(g, 'rl', 'leg');
+  const head = el('g', {}, g);
+  limbSet(g, 'ra', 'arm');
+  let facing = -1, lookKey = '';
+  const paint = () => {
+    const skin = SKINS[look.skin], shirt = SHIRTS[look.shirt];
+    torso.setAttribute('stroke', shirt);
+    shorts.setAttribute('fill', '#2A2370');
+    for (const k in parts) {
+      const p = parts[k];
+      p.skin.setAttribute('stroke', skin);
+      p.cloth.setAttribute('stroke', p.kind === 'arm' ? shirt : '#2A2370');
+      if (p.kind === 'arm') p.end.setAttribute('fill', skin);
+      else { p.end.setAttribute('stroke', '#fff'); p.sole.setAttribute('stroke', shirt); }
+    }
+  };
+  paint();
+  const pt = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+  function draw(p, f) {
+    const key = look.skin + look.shirt + look.hair;
+    if (f !== facing || key !== lookKey) { facing = f; lookKey = key; head.innerHTML = headSVG(f); paint(); }
+    const side = f !== 0;
+    const tv = [Math.sin(p.t * R), -Math.cos(p.t * R)];
+    const neck = [tv[0] * LEN.torso, tv[1] * LEN.torso];
+    const shc = [tv[0] * (LEN.torso - 8), tv[1] * (LEN.torso - 8)];
+    const so = side ? 2 : 12, ho = side ? 2 : 7;
+    const nrm = [-tv[1], tv[0]]; // perpendicular to torso
+    const sL = [shc[0] - nrm[0] * so * (side ? -1 : 1), shc[1] - nrm[1] * so * (side ? -1 : 1)];
+    const sR = [shc[0] + nrm[0] * so * (side ? -1 : 1), shc[1] + nrm[1] * so * (side ? -1 : 1)];
+    const hL = [-ho, 0], hR = [ho, 0];
+    const le = seg(sL, p.la1, LEN.ua), lh = seg(le, p.la2, LEN.fa);
+    const re = seg(sR, p.ra1, LEN.ua), rh = seg(re, p.ra2, LEN.fa);
+    const lk = seg(hL, p.ll1, LEN.th), lf = seg(lk, p.ll2, LEN.sh);
+    const rk = seg(hR, p.rl1, LEN.th), rf = seg(rk, p.rl2, LEN.sh);
+    const hd = p.t * .8 + p.h;
+    const hc = [neck[0] + Math.sin(hd * R) * (LEN.head + 3), neck[1] - Math.cos(hd * R) * (LEN.head + 3)];
+    let maxY = Math.max(lf[1] + 6, rf[1] + 6, lh[1] + 6, rh[1] + 6, le[1] + 6, re[1] + 6, lk[1] + 6, rk[1] + 6, hc[1] + LEN.head);
+    const oy = GROUND - maxY - p.lift;
+    let ox;
+    if (p.anchor === 'feet') ox = CX + (p.ax || 0) - (lf[0] + rf[0]) / 2; else ox = CX + (p.ax || 0);
+    g.setAttribute('transform', `translate(${ox.toFixed(1)} ${oy.toFixed(1)})`);
+    const s = Math.max(.45, 1 - p.lift / 70);
+    shadow.setAttribute('cx', (ox + (lf[0] + rf[0] + neck[0]) / 3).toFixed(1));
+    shadow.setAttribute('rx', (side && Math.abs(p.t) > 40 ? 80 : 44) * s);
+    shadow.setAttribute('opacity', s);
+    torso.setAttribute('d', `M${pt([0, -4])} L${pt([tv[0] * (LEN.torso - 10), tv[1] * (LEN.torso - 10)])}`);
+    const mid = [tv[0] * 28, tv[1] * 28];
+    bolt.setAttribute('transform', `translate(${pt(mid)}) rotate(${p.t})`);
+    bolt.style.display = side ? 'none' : '';
+    const lerp2 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    const arm = (q, s0, e, h) => { q.skin.setAttribute('d', `M${pt(s0)} L${pt(e)} L${pt(h)}`); q.cloth.setAttribute('d', `M${pt(s0)} L${pt(lerp2(s0, e, .45))}`); q.end.setAttribute('cx', h[0].toFixed(1)); q.end.setAttribute('cy', h[1].toFixed(1)); };
+    const leg = (q, s0, k, ft, legAng) => {
+      q.skin.setAttribute('d', `M${pt(s0)} L${pt(k)} L${pt(ft)}`);
+      q.cloth.setAttribute('d', `M${pt(s0)} L${pt(lerp2(s0, k, .55))}`);
+      const toe = side ? [ft[0] + 9 * Math.cos((legAng) * R), ft[1] - 9 * Math.sin(legAng * R) ] : [ft[0], ft[1] + .1];
+      q.end.setAttribute('d', `M${pt(ft)} L${pt(toe)}`);
+      q.sole.setAttribute('d', `M${pt([ft[0], ft[1] + 4])} L${pt([toe[0], toe[1] + 4])}`);
+    };
+    arm(parts.la, sL, le, lh); arm(parts.ra, sR, re, rh);
+    leg(parts.ll, hL, lk, lf, p.ll2); leg(parts.rl, hR, rk, rf, p.rl2);
+    head.setAttribute('transform', `translate(${pt(hc)}) rotate(${(hd).toFixed(1)})`);
+  }
+  return { draw };
+}
+
+/* ---------- exercises: keyframes of joint angles ---------- */
+const EX = {
+  jacks: {
+    name: 'קפיצות פיסוק', emoji: '⭐', facing: 0, anchor: 'hip', cue: 'קופצים!',
+    frames: [
+      P({}),
+      P({ la1: -95, la2: -112, ra1: 95, ra2: 112, ll1: -16, ll2: -16, rl1: 16, rl2: 16, lift: 22, h: 0 }),
+      P({ la1: -158, la2: -170, ra1: 158, ra2: 170, ll1: -22, ll2: -20, rl1: 22, rl2: 20 }),
+      P({ la1: -95, la2: -112, ra1: 95, ra2: 112, ll1: -16, ll2: -16, rl1: 16, rl2: 16, lift: 22 })
+    ],
+    dur: [260, 200, 260, 200],
+    steps: ['עומדים ישר, ידיים לצד הגוף.', 'קופצים ופותחים רגליים לצדדים, ובאותו זמן מרימים ידיים מעל הראש.', 'קופצים שוב וחוזרים לעמידה.', 'נוחתים רך על קצות הרגליים.'],
+    safe: 'יש תקרה נמוכה או שכנים למטה? עושים בלי קפיצה: צעד לצד והרמת ידיים.'
+  },
+  squat: {
+    name: 'סקוואט', emoji: '🪑', facing: 1, anchor: 'feet', cue: 'יושבים על כיסא דמיוני',
+    frames: [
+      P({ la1: 6, la2: 10, ra1: 10, ra2: 14, ll1: -2, ll2: -2, rl1: 2, rl2: 2 }),
+      P({ t: 32, h: -14, la1: 84, la2: 88, ra1: 92, ra2: 95, ll1: 78, ll2: -18, rl1: 82, rl2: -14 })
+    ],
+    dur: [750, 750],
+    steps: ['עומדים ברוחב כתפיים.', 'שולחים את הישבן אחורה ולמטה, כאילו מתיישבים על כיסא.', 'ידיים קדימה לשיווי משקל, גב ישר והחזה למעלה.', 'דוחפים מהעקבים וחוזרים לעמידה.'],
+    safe: 'הברכיים מסתכלות לכיוון האצבעות ולא נופלות פנימה.'
+  },
+  highknees: {
+    name: 'ברכיים גבוהות', emoji: '🏃', facing: 1, anchor: 'hip', cue: 'רצים במקום!',
+    frames: [
+      P({ t: -4, ll1: 82, ll2: -4, rl1: -6, rl2: -14, ra1: 55, ra2: 140, la1: -45, la2: -10, lift: 8 }),
+      P({ t: -2, ll1: 12, ll2: 2, rl1: -4, rl2: -6, la1: 2, la2: 30, ra1: 2, ra2: 30 }),
+      P({ t: -4, rl1: 82, rl2: -4, ll1: -6, ll2: -14, la1: 55, la2: 140, ra1: -45, ra2: -10, lift: 8 }),
+      P({ t: -2, rl1: 12, rl2: 2, ll1: -4, ll2: -6, la1: 2, la2: 30, ra1: 2, ra2: 30 })
+    ],
+    dur: [190, 190, 190, 190],
+    steps: ['רצים במקום.', 'מרימים כל ברך עד גובה המותן.', 'הידיים זזות כמו בריצה: יד מול רגל.', 'נשארים על קצות האצבעות ונושמים.'],
+    safe: 'קשה? מאטים להליכה במקום עם ברכיים גבוהות.'
+  },
+  pushup: {
+    name: 'שכיבות סמיכה', emoji: '💪', facing: 1, anchor: 'feet', ax: -62, cue: 'גוף ישר כמו קרש',
+    frames: [
+      P({ t: 63, h: 12, la1: -2, la2: -2, ra1: 2, ra2: 2, ll1: -63, ll2: -63, rl1: -62, rl2: -62 }),
+      P({ t: 78, h: 12, la1: -105, la2: -2, ra1: -100, ra2: 2, ll1: -78, ll2: -78, rl1: -77, rl2: -77 })
+    ],
+    dur: [700, 700],
+    steps: ['ידיים על הרצפה מתחת לכתפיים.', 'הגוף ישר מהראש עד העקבים.', 'מכופפים מרפקים ויורדים עד שהחזה קרוב לרצפה.', 'דוחפים את הרצפה ועולים.'],
+    safe: 'אפשר להתחיל עם ברכיים על הרצפה. זה עדיין נחשב!'
+  },
+  lunge: {
+    name: 'מכרע', emoji: '🦵', facing: 1, anchor: 'feet', cue: 'ברך אחורית לכיוון הרצפה',
+    frames: [
+      P({ la1: -35, la2: 50, ra1: -30, ra2: 55, rl1: 18, rl2: 12, ll1: -20, ll2: -24 }),
+      P({ la1: -35, la2: 50, ra1: -30, ra2: 55, rl1: 82, rl2: -2, ll1: -12, ll2: -82 })
+    ],
+    dur: [800, 800],
+    steps: ['צעד גדול קדימה, ידיים על המותניים.', 'יורדים למטה עד ששתי הברכיים בזווית ישרה.', 'הברך האחורית כמעט נוגעת ברצפה.', 'עולים, ואחרי חצי זמן מחליפים רגל.'],
+    safe: 'הגב נשאר ישר, והברך הקדמית לא עוברת את האצבעות.'
+  },
+  plank: {
+    name: 'פלאנק', emoji: '🧱', facing: 1, anchor: 'feet', ax: -60, hold: true, cue: 'מחזיקים חזק!',
+    frames: [
+      P({ t: 76, h: 16, la1: -4, la2: 88, ra1: 2, ra2: 92, ll1: -76, ll2: -76, rl1: -75, rl2: -75 }),
+      P({ t: 74.5, h: 16, la1: -4, la2: 88, ra1: 2, ra2: 92, ll1: -74.5, ll2: -74.5, rl1: -73.5, rl2: -73.5 })
+    ],
+    dur: [1300, 1300],
+    steps: ['שוכבים על הבטן, ונשענים על האמות והמרפקים.', 'מרימים את הגוף כך שהוא ישר כמו קרש.', 'בטן אסופה, ישבן לא למעלה ולא למטה.', 'נושמים רגיל ומחזיקים.'],
+    safe: 'מרגישים כאב בגב? מורידים את הברכיים לרצפה.'
+  },
+  stretch: {
+    name: 'מתיחה', emoji: '🙆', facing: 1, anchor: 'feet', cue: 'נושמים לאט',
+    frames: [
+      P({ t: -4, h: -16, la1: 172, la2: 176, ra1: 178, ra2: 182, ll1: 0, ll2: 0, rl1: 1, rl2: 1 }),
+      P({ t: 112, h: 18, la1: -18, la2: -14, ra1: -14, ra2: -10, ll1: -8, ll2: 0, rl1: -7, rl2: 1 })
+    ],
+    dur: [1300, 1300],
+    steps: ['מותחים ידיים גבוה לתקרה ושואפים אוויר.', 'נושפים ומתכופפים לאט קדימה לכיוון הבהונות.', 'מגיעים רק עד כמה שנוח, בלי לקפוץ.', 'עולים לאט חזרה.'],
+    safe: 'מתיחה לא אמורה לכאוב. מרגישים משיכה נעימה, וזהו.'
+  }
+};
+const IDLE = { facing: 0, anchor: 'hip', frames: [P({}), P({ la1: -12, la2: -2, ra1: 12, ra2: 2, lift: 0, t: 0, h: 3 })], dur: [1000, 1000] };
+const WAVE = { facing: 0, anchor: 'hip', frames: [P({ ra1: 145, ra2: 190, la1: -12 }), P({ ra1: 150, ra2: 140, la1: -12, h: 4 })], dur: [380, 380] };
+const PARTY = { facing: 0, anchor: 'hip', frames: [P({ la1: -150, la2: -165, ra1: 150, ra2: 165, lift: 0, ll1: -8, rl1: 8, ll2: -6, rl2: 6 }), P({ la1: -165, la2: -175, ra1: 165, ra2: 175, lift: 34, ll1: -18, ll2: 20, rl1: 18, rl2: -20 })], dur: [280, 320] };
+const ORDER = ['jacks', 'squat', 'highknees', 'pushup', 'lunge', 'plank', 'stretch'];
+for (const k in EX) EX[k].frames.forEach(f => { f.anchor = EX[k].anchor; f.ax = EX[k].ax || 0; });
+[IDLE, WAVE, PARTY].forEach(m => m.frames.forEach(f => { f.anchor = 'hip'; f.ax = 0; }));
+
+const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const mix = (a, b, k) => { const o = {}; for (const key in a) o[key] = typeof a[key] === 'number' ? a[key] + (b[key] - a[key]) * k : (k < .5 ? a[key] : b[key]); return o; };
+
+function Animator(svg) {
+  const rig = makeRig(svg);
+  const self = { rig, move: IDLE, i: 0, start: 0, pose: P({ anchor: 'hip', ax: 0 }), blend: null, cycles: 0, onCycle: null, running: true, facing: 0, speed: 1 };
+  self.play = (move, now = performance.now()) => {
+    self.blend = { from: Object.assign({}, self.pose), start: now, dur: 380 };
+    self.move = move; self.i = 0; self.start = now + 380; self.cycles = 0;
+  };
+  self.tick = now => {
+    if (!self.running) return;
+    const m = self.move;
+    let pose;
+    if (self.blend && now < self.blend.start + self.blend.dur) {
+      pose = mix(self.blend.from, m.frames[0], ease((now - self.blend.start) / self.blend.dur));
+      if ((now - self.blend.start) / self.blend.dur > .5) self.facing = m.facing;
+    } else {
+      self.blend = null; self.facing = m.facing;
+      let el = (now - self.start) * self.speed;
+      while (el > m.dur[self.i]) {
+        el -= m.dur[self.i];
+        self.start += m.dur[self.i] / self.speed;
+        self.i = (self.i + 1) % m.frames.length;
+        if (self.i === 0) { self.cycles++; self.onCycle && self.onCycle(self.cycles); }
+      }
+      const a = m.frames[self.i], b = m.frames[(self.i + 1) % m.frames.length];
+      pose = mix(a, b, ease(Math.max(0, el) / m.dur[self.i]));
+    }
+    self.pose = pose;
+    rig.draw(pose, self.facing);
+  };
+  return self;
+}
+
+const heroA = Animator($('#hero-rig'));
+const gymA = Animator($('#gym-rig'));
+heroA.play(WAVE);
+const anims = [heroA, gymA];
+const visible = new Map();
+const io = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)));
+io.observe($('#hero-rig')); io.observe($('#gym-rig'));
+const loop = now => {
+  anims.forEach(a => { const svg = a === heroA ? $('#hero-rig') : $('#gym-rig'); if (visible.get(svg) !== false) a.tick(now); });
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+
+// the hero coach changes move every few seconds
+const heroLines = [['היי! אני ג׳ט 👋', WAVE], ['בואו נקפוץ! ⭐', EX.jacks], ['סקוואט בסלון 🪑', EX.squat], ['רצים במקום! 🏃', EX.highknees], ['יאללה, מתחילים 🎉', PARTY]];
+let hl = 0;
+if (!reduce) setInterval(() => {
+  hl = (hl + 1) % heroLines.length;
+  $('#hero-say').textContent = heroLines[hl][0];
+  heroA.play(heroLines[hl][1]);
+}, 4200);
+else heroA.play(IDLE);
+
+/* ---------- age ---------- */
+function setAge(a) {
+  age = a; store.set('age', a);
+  document.querySelectorAll('.ages button').forEach(b => b.setAttribute('aria-pressed', b.dataset.age === a));
+  const A = AGES[a];
+  $('#f-water').textContent = A.waterTxt;
+  $('#f-sleep').textContent = A.sleep;
+  $('#s-hours').innerHTML = '<span dir="ltr">' + A.sleep + '</span> שעות';
+  water.goal = A.water; renderWater();
+  const total = Math.round(ORDER.length * A.rounds * (A.work + A.rest) / 60);
+  $('#plan-meta').textContent = `${A.rounds === 1 ? 'סבב אחד' : A.rounds + ' סבבים'} · ${A.work} שניות לתרגיל · בערך ${total} דקות`;
+}
+document.querySelectorAll('.ages button').forEach(b => b.addEventListener('click', () => { setAge(b.dataset.age); toast('מעולה! התאמנו את האתר לגיל ' + b.dataset.label); }));
+
+/* ---------- missions ---------- */
+const MISSIONS = ['🌈 אכלתי ירקות ופירות ב־5 צבעים', '⚡ זזתי 60 דקות (גם משחק בחוץ נחשב)', '💧 שתיתי מים במקום משקה ממותק', '🍳 אכלתי ארוחת בוקר', '🌙 כיביתי מסכים שעה לפני השינה'];
+const mKey = 'missions-' + today();
+const mState = store.get(mKey, []);
+const ml = $('#mlist');
+MISSIONS.forEach((m, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<label><input type="checkbox" ${mState[i] ? 'checked' : ''}><span>${m}</span></label>`;
+  li.querySelector('input').addEventListener('change', e => {
+    mState[i] = e.target.checked; store.set(mKey, mState); renderM();
+    if (e.target.checked && mState.filter(Boolean).length === MISSIONS.length) { confetti(); toast('כל המשימות! אתם אלופים 🏆'); }
+  });
+  ml.appendChild(li);
+});
+function renderM() {
+  const n = mState.filter(Boolean).length;
+  $('#m-count').textContent = n;
+  $('#m-ring').setAttribute('stroke-dashoffset', 314.16 * (1 - n / MISSIONS.length));
+}
+renderM();
+
+/* ---------- plate ---------- */
+const FOODS = [
+  ['🥦', 'ברוקולי', 'veg'], ['🥕', 'גזר', 'veg'], ['🥒', 'מלפפון', 'veg'], ['🍅', 'עגבנייה', 'veg'], ['🫑', 'פלפל', 'veg'],
+  ['🍎', 'תפוח', 'fruit'], ['🍌', 'בננה', 'fruit'], ['🍓', 'תות', 'fruit'], ['🍉', 'אבטיח', 'fruit'],
+  ['🍞', 'לחם מלא', 'grain'], ['🍚', 'אורז', 'grain'], ['🍝', 'פסטה', 'grain'], ['🌽', 'תירס', 'grain'],
+  ['🥚', 'ביצה', 'prot'], ['🐟', 'דג', 'prot'], ['🍗', 'עוף', 'prot'], ['🫘', 'עדשים', 'prot'], ['🧀', 'גבינה', 'prot'],
+  ['🍟', 'צ׳יפס', 'treat'], ['🍩', 'דונאט', 'treat'], ['🍬', 'סוכריות', 'treat'], ['🥤', 'משקה ממותק', 'treat']
+];
+const ZONES = {
+  veg: { box: [58, 82, 24, 76], el: '#plate', label: 'ירקות' },
+  grain: { box: [17, 40, 24, 42], el: '#plate', label: 'דגנים' },
+  prot: { box: [17, 40, 58, 76], el: '#plate', label: 'חלבון' },
+  fruit: { box: [22, 78, 18, 38], el: '#bowl', label: 'פרי' }
+};
+const PRAISE = { veg: 'ירקות נותנים ויטמינים וסיבים 💚', fruit: 'פרי זה הממתק של הטבע 🍓', grain: 'דגנים נותנים אנרגיה למוח ולשרירים ⚡', prot: 'חלבון בונה שרירים חזקים 💪' };
+const onPlate = { veg: [], grain: [], prot: [], fruit: [] };
+const tray = $('#tray');
+FOODS.forEach(([e, n, z]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.z = z;
+  b.innerHTML = `<span aria-hidden="true">${e}</span>${n}`;
+  b.addEventListener('click', () => addFood(b, e, n, z));
+  tray.appendChild(b);
+});
+function say(txt, cls) { const s = $('#say'); s.textContent = txt; s.className = 'say ' + (cls || ''); }
+function addFood(btn, emoji, name, z) {
+  if (z === 'treat') {
+    btn.classList.remove('oops'); void btn.offsetWidth; btn.classList.add('oops');
+    say(`${emoji} ${name} זה אוכל של "לפעמים": כיף מדי פעם, לא בכל ארוחה.`, 'warn');
+    return;
+  }
+  const Z = ZONES[z], host = $(Z.el);
+  const x = Z.box[0] + Math.random() * (Z.box[1] - Z.box[0]);
+  const y = Z.box[2] + Math.random() * (Z.box[3] - Z.box[2]);
+  const place = () => {
+    const it = document.createElement('span');
+    it.className = 'item'; it.textContent = emoji;
+    it.style.left = x + '%'; it.style.top = y + '%';
+    host.appendChild(it);
+    onPlate[z].push(it);
+    if (onPlate[z].length > 5) onPlate[z].shift().remove();
+    renderMeter(z);
+  };
+  if (reduce) return place();
+  const a = btn.getBoundingClientRect(), h = host.getBoundingClientRect();
+  const sx = a.left + a.width / 2, sy = a.top + a.height / 2;
+  const tx = h.left + h.width * x / 100, ty = h.top + h.height * y / 100;
+  const f = document.createElement('span');
+  f.className = 'flyer'; f.textContent = emoji; f.style.left = sx + 'px'; f.style.top = sy + 'px';
+  document.body.appendChild(f);
+  const dx = tx - sx, dy = ty - sy;
+  f.animate([
+    { transform: 'translate(-50%,-50%) scale(1)' },
+    { transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% + ${dy / 2 - 120}px)) scale(1.6) rotate(200deg)`, offset: .5 },
+    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(360deg)` }
+  ], { duration: 650, easing: 'cubic-bezier(.4,0,.4,1)' }).onfinish = () => { f.remove(); place(); };
+}
+let celebrated = false;
+function renderMeter(z) {
+  const done = Object.keys(onPlate).filter(k => onPlate[k].length);
+  document.querySelectorAll('.meter span').forEach(s => s.classList.toggle('on', done.includes(s.dataset.m)));
+  if (done.length === 4) {
+    say('צלחת של אלופים! יש בה הכול 🏆', 'good');
+    if (!celebrated) { celebrated = true; confetti(); }
+  } else if (z) {
+    const miss = Object.keys(onPlate).filter(k => !onPlate[k].length).map(k => ZONES[k].label);
+    say(PRAISE[z] + ' · חסר עוד: ' + miss.join(', '), 'good');
+  }
+}
+$('#clear-plate').addEventListener('click', () => {
+  for (const k in onPlate) { onPlate[k].forEach(i => i.remove()); onPlate[k] = []; }
+  celebrated = false; renderMeter(); say('צלחת נקייה. בחרו אוכל מהמגש 👇');
+});
+
+/* ---------- sugar ---------- */
+const DRINKS = [
+  ['💧', 'מים', 0, '330 מ״ל', '#3DE3FF', 'אפס סוכר. המשקה הכי טוב שיש!'],
+  ['🥤', 'קולה', 35, 'פחית 330 מ״ל', '#5A2E1A', 'יותר מכל הכמות המומלצת ליום שלם, בפחית אחת.'],
+  ['🧃', 'מיץ תפוזים', 21, 'כוס 250 מ״ל', '#FFA41C', 'גם בלי סוכר מוסף יש בו הרבה סוכר ובלי הסיבים של הפרי. עדיף תפוז שלם.'],
+  ['🍫', 'שוקו', 25, 'קרטון 250 מ״ל', '#8B5A3C', 'יש בו גם סידן וחלבון, אבל גם הרבה סוכר. משהו לפעמים.'],
+  ['🍹', 'תה קר', 30, 'בקבוק 500 מ״ל', '#E8A33C', 'נשמע בריא, אבל יש בו לא מעט סוכר.'],
+  ['⚡', 'משקה אנרגיה', 27, 'פחית 250 מ״ל', '#C6FF3D', 'יש בו גם קפאין. לא מתאים לילדים ולנוער.']
+];
+let dropT = [];
+DRINKS.forEach(([e, n, g, size, col, txt]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<span aria-hidden="true">${e}</span>${n}`;
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#drinks button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const cubes = Math.round(g / 4);
+    $('#drink-fill').setAttribute('fill', col);
+    dropT.forEach(clearTimeout); dropT = [];
+    const box = $('#cubes'); box.innerHTML = '';
+    for (let i = 0; i < cubes; i++) dropT.push(setTimeout(() => { const c = document.createElement('i'); c.className = 'cube'; box.appendChild(c); }, reduce ? 0 : i * 140));
+    $('#sugar-out').innerHTML = `${n} (${size}):<br><b>${cubes}</b> קוביות סוכר · כ־${g} גרם<br><span style="color:var(--muted);font-weight:600">${txt}</span>`;
+  });
+  $('#drinks').appendChild(b);
+});
+
+/* ---------- myths ---------- */
+const MYTHS = [
+  ['פחמימות זה רע ולא כדאי לאכול אותן', false, 'הגוף והמוח צריכים פחמימות בשביל אנרגיה. בוחרים מלאות: לחם מלא, אורז, פסטה, תפוח אדמה.'],
+  ['ארוחת בוקר עוזרת להתרכז בבית הספר', true, 'המוח מתעורר רעב. ארוחה עם חלבון ודגנים נותנת אנרגיה עד ההפסקה.'],
+  ['מיץ פירות זה כמו לאכול פרי', false, 'במיץ אין את הסיבים, וקל לשתות כמה פירות בבת אחת. פרי שלם משביע יותר.'],
+  ['משקאות אנרגיה עוזרים באימון', false, 'יש בהם קפאין וסוכר שלא מתאימים לגוף שגדל. באימון שותים מים.'],
+  ['שינה טובה עוזרת לשרירים להתחזק', true, 'בזמן השינה הגוף מתקן ובונה את השרירים שעבדו במשך היום.'],
+  ['שותים רק כשמרגישים צמא', false, 'שותים לאורך כל היום, ובאימון גם לפני, בזמן ואחרי.'],
+  ['צריך מכון כושר כדי להיות בכושר', false, 'התרגילים של ג׳ט צריכים רק רצפה. גם ריקוד, אופניים ומשחק בחוץ זה כושר.'],
+  ['כדאי לאכול ירקות בהרבה צבעים', true, 'לכל צבע יש ויטמינים אחרים. ככה מקבלים קצת מהכול.']
+];
+MYTHS.forEach(([q, ok, a]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'flip'; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<span class="in"><span class="f">${q}<small>לחצו לגלות ↺</small></span><span class="b ${ok ? 'yes' : 'no'}"><strong>${ok ? '✓ נכון' : '✗ מיתוס'}</strong>${a}</span></span>`;
+  b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+  $('#myths').appendChild(b);
+});
+
+/* ---------- water ---------- */
+const wKey = 'water-' + today();
+const water = { n: store.get(wKey, 0), goal: 8 };
+function cupSVG(full) {
+  return `<svg viewBox="0 0 52 62" aria-hidden="true"><path d="M5 4h42l-5 54H10z" fill="rgba(255,255,255,.06)" stroke="${full ? '#3DE3FF' : 'rgba(255,255,255,.4)'}" stroke-width="3" stroke-linejoin="round"/>${full ? '<path d="M8 18h36l-3.8 38H11.8z" fill="#3DE3FF"/><circle cx="20" cy="40" r="2.5" fill="#fff" opacity=".7"/><circle cx="30" cy="30" r="2" fill="#fff" opacity=".6"/>' : ''}</svg>`;
+}
+function renderWater() {
+  const box = $('#cups'); box.innerHTML = '';
+  for (let i = 0; i < water.goal; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `כוס ${i + 1}${i < water.n ? ', שתיתי' : ''}`);
+    b.innerHTML = cupSVG(i < water.n);
+    b.addEventListener('click', () => {
+      const was = water.n;
+      water.n = i < water.n && i === water.n - 1 ? i : i + 1;
+      store.set(wKey, water.n); renderWater();
+      if (water.n >= water.goal && was < water.goal) { confetti(); toast('הבקבוק מלא! שתיתם מספיק היום 💧'); }
+    });
+    box.appendChild(b);
+  }
+  $('#w-now').textContent = Math.min(water.n, water.goal);
+  $('#w-goal').textContent = water.goal;
+  const k = Math.min(1, water.n / water.goal);
+  $('#jug-water').setAttribute('transform', `translate(0,${(234 - k * 196).toFixed(0)})`);
+  $('#w-hint').textContent = k >= 1 ? 'יעד היום הושלם! 🎉' : `עוד ${water.goal - water.n} כוסות ליעד של היום.`;
+}
+$('#w-reset').addEventListener('click', () => { water.n = 0; store.set(wKey, 0); renderWater(); });
+
+/* ---------- workout ---------- */
+let sound = store.get('sound', true);
+let actx;
+const beep = (f = 660, d = .12) => {
+  if (!sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = f; o.type = 'triangle';
+    g.gain.setValueAtTime(.18, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + d);
+    o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+  } catch (e) {}
+};
+$('#sound').setAttribute('aria-pressed', sound);
+$('#sound').textContent = sound ? '🔊 צלילים' : '🔇 צלילים';
+$('#sound').addEventListener('click', () => { sound = !sound; store.set('sound', sound); $('#sound').setAttribute('aria-pressed', sound); $('#sound').textContent = sound ? '🔊 צלילים' : '🔇 צלילים'; });
+
+const exlist = $('#exlist');
+let current = 'jacks';
+ORDER.forEach(k => {
+  const ex = EX[k];
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.ex = k;
+  b.innerHTML = `<svg viewBox="10 70 280 215" aria-hidden="true"></svg>${ex.emoji} ${ex.name}<small>${ex.hold ? 'מחזיקים' : 'חזרות'}</small>`;
+  exlist.appendChild(b);
+  const r = makeRig(b.querySelector('svg'));
+  r.draw(ex.frames[ex.frames.length > 2 ? 2 : 1], ex.facing);
+  b.addEventListener('click', () => { if (W.on) stopW(); show(k); });
+});
+function showHow(k) {
+  const ex = EX[k];
+  $('#how-emoji').textContent = ex.emoji;
+  $('#how-title').textContent = 'איך עושים ' + ex.name + '?';
+  $('#how-steps').innerHTML = ex.steps.map(s => `<li>${s}</li>`).join('');
+  $('#how-safe').textContent = '⚠️ ' + ex.safe;
+}
+let previewStart = 0;
+function show(k) {
+  current = k;
+  exlist.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === k));
+  const ex = EX[k];
+  $('#ex-name').textContent = ex.name;
+  $('#phase').textContent = 'תצוגה · ' + ex.cue;
+  $('#t-lab').textContent = ex.hold ? 'שניות' : 'חזרות';
+  $('#t-num').textContent = 0;
+  $('#t-ring').setAttribute('stroke-dashoffset', 0);
+  showHow(k);
+  gymA.play(ex);
+  previewStart = performance.now() + 380;
+  gymA.onCycle = n => { if (!W.on && !ex.hold) { $('#t-num').textContent = n; beep(880, .06); } };
+}
+
+// circuit
+const W = { on: false, paused: false, list: [], idx: 0, phase: '', end: 0, left: 0, total: 0 };
+const ringLen = 263.9;
+function buildPlan() {
+  const A = AGES[age], list = [];
+  for (let r = 0; r < A.rounds; r++) ORDER.forEach(k => list.push(k));
+  return list;
+}
+function setPhase(ph, secs) {
+  W.phase = ph; W.dur = secs * 1000; W.end = performance.now() + W.dur; W.lastSec = null;
+}
+function startW() {
+  W.on = true; W.paused = false; W.list = buildPlan(); W.idx = 0;
+  ['#pause', '#skip', '#stop'].forEach(s => $(s).hidden = false);
+  $('#go').hidden = true;
+  $('#pause').textContent = '⏸ הפסקה';
+  gymA.onCycle = null;
+  $('#stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  readyPhase();
+}
+function readyPhase() {
+  const k = W.list[W.idx];
+  showHow(k);
+  exlist.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === k));
+  $('#ex-name').textContent = EX[k].name;
+  $('#phase').textContent = W.idx === 0 ? 'מתכוננים' : 'מנוחה · שותים מים 💧';
+  $('#next').textContent = 'הבא בתור: ' + EX[k].emoji + ' ' + EX[k].name;
+  $('#t-lab').textContent = 'שניות';
+  gymA.play(IDLE);
+  setPhase('ready', W.idx === 0 ? 5 : AGES[age].rest);
+}
+function workPhase() {
+  const k = W.list[W.idx];
+  $('#phase').textContent = `תרגיל ${W.idx + 1}/${W.list.length} · ${EX[k].cue}`;
+  $('#next').textContent = '';
+  gymA.play(EX[k]);
+  bigText('יאללה!');
+  beep(990, .25);
+  setPhase('work', AGES[age].work);
+}
+function bigText(t) {
+  const b = $('#big'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+}
+function nextW() {
+  if (W.phase === 'ready') return workPhase();
+  W.idx++;
+  $('#pbar').style.width = (W.idx / W.list.length * 100) + '%';
+  if (W.idx >= W.list.length) return doneW();
+  readyPhase();
+}
+function doneW() {
+  W.on = false;
+  ['#pause', '#skip', '#stop'].forEach(s => $(s).hidden = true);
+  $('#go').hidden = false;
+  $('#phase').textContent = 'סיימתם!';
+  $('#ex-name').textContent = 'אלופים! 🏆';
+  $('#next').textContent = 'עכשיו שותים מים ומתמתחים';
+  $('#t-num').textContent = '✓'; $('#t-lab').textContent = 'הושלם';
+  gymA.play(PARTY);
+  bigText('🏆');
+  beep(660, .15); setTimeout(() => beep(880, .15), 160); setTimeout(() => beep(1320, .35), 320);
+  confetti();
+  const days = store.get('days', []);
+  if (!days.includes(today())) { days.push(today()); store.set('days', days.slice(-60)); }
+  renderStreak();
+  toast('כל הכבוד! אימון שלם הושלם 💪');
+}
+function stopW() {
+  W.on = false;
+  ['#pause', '#skip', '#stop'].forEach(s => $(s).hidden = true);
+  $('#go').hidden = false;
+  $('#next').textContent = '';
+  $('#pbar').style.width = '0';
+  gymA.speed = 1;
+  show(current);
+}
+$('#go').addEventListener('click', startW);
+$('#stop').addEventListener('click', stopW);
+$('#skip').addEventListener('click', () => { if (W.on && !W.paused) nextW(); });
+$('#pause').addEventListener('click', () => {
+  if (!W.on) return;
+  W.paused = !W.paused;
+  if (W.paused) { W.left = W.end - performance.now(); gymA.running = false; $('#pause').textContent = '▶ ממשיכים'; $('#phase').textContent = 'הפסקה'; }
+  else { W.end = performance.now() + W.left; gymA.running = true; gymA.start = performance.now(); $('#pause').textContent = '⏸ הפסקה'; }
+});
+setInterval(() => {
+  const now = performance.now();
+  if (W.on && !W.paused) {
+    const left = Math.max(0, W.end - now), sec = Math.ceil(left / 1000);
+    $('#t-num').textContent = sec;
+    $('#t-ring').setAttribute('stroke', W.phase === 'work' ? '#C6FF3D' : '#3DE3FF');
+    $('#t-ring').setAttribute('stroke-dashoffset', (ringLen * (1 - left / W.dur)).toFixed(1));
+    if (sec !== W.lastSec) {
+      W.lastSec = sec;
+      if (sec <= 3 && sec > 0) { beep(sec === 1 ? 740 : 560, .1); if (W.phase === 'ready') bigText(sec); }
+    }
+    if (left <= 0) nextW();
+  } else if (!W.on && EX[current].hold && gymA.move === EX[current]) {
+    const s = Math.max(0, Math.floor((now - previewStart) / 1000));
+    $('#t-num').textContent = s;
+  }
+}, 100);
+
+function renderStreak() {
+  const days = new Set(store.get('days', []));
+  let n = 0; const d = new Date();
+  if (!days.has(today())) d.setDate(d.getDate() - 1);
+  while (days.has(d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate())) { n++; d.setDate(d.getDate() - 1); }
+  $('#streak').textContent = n;
+}
+
+// dresser
+function swatches(id, arr, keyName, isText) {
+  const box = $(id); box.innerHTML = '';
+  arr.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const val = isText ? v[0] : i;
+    if (isText) b.textContent = v[1]; else { b.style.background = v; b.setAttribute('aria-label', (keyName === 'skin' ? 'גוון עור ' : 'חולצה בצבע ') + (i + 1)); }
+    b.setAttribute('aria-pressed', look[keyName] === val);
+    b.addEventListener('click', () => {
+      look[keyName] = val; store.set('look', look);
+      box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      redrawThumbs();
+    });
+    box.appendChild(b);
+  });
+}
+function redrawThumbs() {
+  exlist.querySelectorAll('button').forEach(b => {
+    const ex = EX[b.dataset.ex];
+    makeRig(b.querySelector('svg')).draw(ex.frames[ex.frames.length > 2 ? 2 : 1], ex.facing);
+  });
+}
+swatches('#sw-skin', SKINS, 'skin');
+swatches('#sw-shirt', SHIRTS, 'shirt');
+swatches('#sw-hair', HAIRS, 'hair', true);
+
+/* ---------- reveal on scroll ---------- */
+const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); rv.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.block .card, .block h2, .fact, .flip').forEach(n => { n.classList.add('reveal'); rv.observe(n); });
+
+setAge(age);
+show('jacks');
+renderStreak();
+})();
+</script>
+</body>
+</html>
