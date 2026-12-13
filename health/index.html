@@ -1351,6 +1351,16 @@ const QUIZ = [
 const me = Object.assign({ level: 0, goal: 'fun', seed: 1 }, store.get('me', {}));
 const qs = { i: 0, answers: [] };
 
+// what each answer rules out, and what is offered instead
+function skips(ans) {
+  const no = new Set(), swaps = [];
+  if (!ans || !ans.length) return { no, swaps };
+  if (ans[0] <= 1) { no.add('pushup'); no.add('burpee'); swaps.push('שכיבות סמיכה על הברכיים במקום שכיבות סמיכה רגילות'); }
+  if (ans[1] === 0) { no.add('climbers'); swaps.push('פלאנק קצר בלי מטפסי הרים'); }
+  if (ans[2] === 0) { no.add('starjump'); no.add('burpee'); no.add('jumpsquat'); swaps.push('בלי קפיצות קשות, כמו ברפי וקפיצת כוכב'); }
+  if (ans[4] === 0) { no.add('burpee'); no.add('starjump'); }
+  return { no, swaps };
+}
 function rand(seed) { let x = seed * 9301 + 49297; return () => (x = (x * 9301 + 49297) % 233280) / 233280; }
 function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
@@ -1359,7 +1369,8 @@ function makePlan() {
   let work = L.work, rounds = L.rounds;
   if (age === 'young') { work = Math.min(work, 25); rounds = Math.min(rounds, 2); }
   if (age === 'teen' && lv === 3) { work += 5; rounds = 3; }
-  const pool = c => shuffle(ORDER.filter(k => EX[k].cat === c && EX[k].lvl <= lv), r).sort((a, b) => EX[b].lvl - EX[a].lvl);
+  const no = skips(me.ans).no;
+  const pool = c => shuffle(ORDER.filter(k => EX[k].cat === c && EX[k].lvl <= lv && !no.has(k)), r).sort((a, b) => EX[b].lvl - EX[a].lvl);
   const pools = {}; CATS.forEach(([c]) => pools[c] = pool(c));
   const mix = GOALS[me.goal].mix, order = [];
   Object.keys(mix).forEach(c => { for (let i = 0; i < mix[c]; i++) order.push(c); });
@@ -1368,6 +1379,10 @@ function makePlan() {
     const c = order[i % order.length];
     const k = pools[c].find(x => !main.includes(x));
     if (k) main.push(k);
+  }
+  if (no.has('pushup') && pools.strength.includes('kneepush') && !main.includes('kneepush') && (me.goal === 'strong' || me.goal === 'fun')) {
+    const i = main.findIndex(k => EX[k].cat === 'strength');
+    if (i >= 0) main[i] = 'kneepush';
   }
   const warm = shuffle(pools.warm, r).slice(0, 2);
   const cool = shuffle(pools.stretch.filter(k => !main.includes(k)), r).slice(0, 2);
@@ -1412,6 +1427,7 @@ function finishQuiz() {
   const score = qs.answers.slice(0, 5).reduce((a, b) => a + b, 0);
   me.level = score <= 4 ? 1 : score <= 10 ? 2 : 3;
   me.goal = QUIZ[5].goal[qs.answers[5]];
+  me.ans = qs.answers.slice(0, 5);
   me.seed = 1;
   store.set('me', me);
   renderResult(true);
@@ -1435,6 +1451,7 @@ function renderResult(fresh) {
         ${grp('🔥 אימון' + (pl.rounds > 1 ? ` ×${pl.rounds}` : ''), pl.main)}
         ${grp('🧘 שחרור', pl.cool)}
       </div>
+      ${skips(me.ans).swaps.map(t => `<p class="hint" style="margin:0 0 4px;color:var(--lime);font-weight:800">👍 התאמתי לך: ${t}</p>`).join('')}
       <p class="hint">${pl.work} שניות לכל תרגיל, ${pl.rest} שניות מנוחה · בערך ${planMinutes(pl)} דקות</p>
       <div class="row-btns" style="justify-content:flex-start">
         ${inWelcome ? '<button class="btn pink" type="button" id="q-done">🚀 לאתר שלי</button>' : ''}
