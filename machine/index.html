@@ -236,7 +236,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 /* ---------- the brain: a small image model loaded from this site's own files ---------- */
 async function loadNet() {
   try {
-    const m = await tf.loadLayersModel('model/model.json');
+    const [json, b64] = await Promise.all([fetch('model/model.json').then(r => r.json()), fetch('model/weights.txt').then(r => r.text())]);
+    const bin = Uint8Array.from(atob(b64.trim()), ch => ch.charCodeAt(0));
+    const specs = json.weightsManifest.flatMap(g => g.weights);
+    const m = await tf.loadLayersModel(tf.io.fromMemory(json.modelTopology, specs, bin.buffer));
     state.net = tf.model({ inputs: m.inputs, outputs: m.getLayer('conv_pw_13_relu').output });
     tf.tidy(() => state.net.predict(tf.zeros([1, 224, 224, 3])));
     $('#cam-text').textContent = 'המוח מוכן! מפעילים מצלמה, או מעלים תמונות.';
