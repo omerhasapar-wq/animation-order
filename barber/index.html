@@ -198,11 +198,13 @@ function head(id){
  <path d="M205 480 L215 620 Q300 650 375 620 L382 520Z" fill="#dda483"/>
  <path d="M205 490 C150 455 108 400 108 320 C106 205 170 112 300 110 C430 105 485 190 488 270 C490 290 494 302 500 314 C506 326 500 334 503 344 L532 396 C541 406 532 417 515 415 C508 421 513 429 508 433 C517 439 516 447 506 451 C513 457 510 466 500 469 C495 479 500 490 500 502 C499 527 478 542 448 545 C420 548 397 540 382 524 C330 520 260 515 205 490Z" fill="url(#${u}sk)" stroke="#8a5a40" stroke-width="3"/>
  <g id="${id}side" clip-path="url(#${u}cs)"></g>
+ <g id="${id}cut" clip-path="url(#${u}cs)"></g>
  <path d="${SIDE}" fill="url(#${u}st)" opacity=".7"/>
  <g id="${id}focus" clip-path="url(#${u}cs)"></g>
  <path id="${id}top" d="${TOP}" fill="url(#${u}hr)" stroke="#130c08" stroke-width="3"/>
  <g stroke="#6b4c39" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"><path d="M140 230 C170 160 230 120 300 112"/><path d="M215 240 C250 180 310 145 380 132"/><path d="M320 226 C360 195 410 185 455 195"/><path d="M170 245 C200 175 260 135 330 120"/></g>
  <g id="${id}hl" clip-path="url(#${u}ca)"></g>
+ <g id="${id}cutT" clip-path="url(#${u}ct)"></g>
  <g id="${id}focusT" clip-path="url(#${u}ct)"></g>
  <path d="M452 330 C462 320 478 318 490 326 C480 338 464 340 452 330Z" fill="#fff" stroke="#5a3a2a" stroke-width="2.5"/>
  <circle cx="477" cy="328" r="7" fill="#3b2416"/><circle cx="479" cy="326" r="2" fill="#fff"/>
@@ -390,12 +392,14 @@ function makeAnim(svg,pre){
  svg.innerHTML=head(pre);
  const defs=svg.querySelector('defs');
  defs.insertAdjacentHTML('beforeend',`<linearGradient id="${u}me" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1b1f"/><stop offset=".45" stop-color="#5a5a64"/><stop offset="1" stop-color="#151518"/></linearGradient><linearGradient id="${u}bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e939b"/><stop offset=".5" stop-color="#eef0f3"/><stop offset="1" stop-color="#7c8189"/></linearGradient>`);
- const tool=$(pre+'tool'),bits=$(pre+'bits'),ear=$(pre+'ear');
+ const tool=$(pre+'tool'),bits=$(pre+'bits'),ear=$(pre+'ear'),cutS=$(pre+'cut'),cutT=$(pre+'cutT');
+ let cutArea=false;const cutG={set innerHTML(v){cutS.innerHTML=cutArea?'':v;cutT.innerHTML=cutArea?v:'';}};
+ const ORD=['0.5','1','1.5','2','3','4','5','8'];
  const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
  const along=(pts,e)=>{let L=[],tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(d);tot+=d;}let r=e*tot,i=0;while(i<L.length-1&&r>L[i]){r-=L[i];i++;}const f=L[i]?Math.min(r/L[i],1):0;const a=pts[i],b=pts[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])];};
  function frame(now){
   const t=(now-t0)/1000; if(!st){raf=requestAnimationFrame(frame);return;}
-  const k=RM?0.6:(t%2.4)/2.4; let x,y,rot=0,op=1,sc=0.8,cut=false,extra='';
+  const k=RM?0.6:(t%2.4)/2.4; let x,y,rot=0,op=1,sc=0.8,cut=false,extra='';cutG.innerHTML='';
   if(st.tool==='sc'){
    if(st.vert){x=st.x0;y=st.y0;rot=0;}else{x=st.x0+90;y=st.y0;rot=-90;}
    sc=0.75;const o=st.snip&&!RM?Math.abs(Math.sin(t*9))*14:7;const a=tool.querySelector('#scA'),b=tool.querySelector('#scB');if(a){a.setAttribute('transform',`rotate(${-o})`);b.setAttribute('transform',`rotate(${o})`);}
@@ -410,6 +414,13 @@ function makeAnim(svg,pre){
   else{const e=ease(k/0.7);x=st.x0+(st.x1-st.x0)*e;y=st.y0+(st.y1-st.y0)*e;
    if(st.tool==='trim'){rot=Math.abs(st.x1-st.x0)<15?(st.y1>st.y0?180:0):Math.atan2(st.y1-st.y0,st.x1-st.x0)*180/Math.PI-90;}
    if(st.area)rot=Math.atan2(st.y1-st.y0,st.x1-st.x0)*180/Math.PI+90;
+   if(st.tool==='clip'&&st.num&&SHADE[st.num]){
+    cutArea=!!st.area;const lo=Math.min(st.y0,st.y1)-12,hi=Math.max(st.y0,st.y1)+14;
+    const r=st.area?AREA[st.area]:(st.local?[st.x0-60,lo,120,hi-lo]:[90,lo,400,hi-lo]);
+    const bef='#2e1f17';
+    const dx=x-st.x0,dy=y-st.y0,L=Math.hypot(dx,dy)||1,hw=st.area?38:68,nx=-dy/L*hw,ny=dx/L*hw,sx=st.x0-dx/L*10,sy=st.y0-dy/L*10;
+    cutG.innerHTML=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${bef}"/><polygon points="${sx+nx},${sy+ny} ${x+nx},${y+ny} ${x-nx},${y-ny} ${sx-nx},${sy-ny}" fill="${SHADE[st.num]}"/>`;
+   } else cutG.innerHTML='';
    if(st.flick&&k>0.62){const f=ease((k-0.62)/0.26);x-=45*f;y-=25*f;rot=-35*f;}
    op=k>0.88?1-(k-0.88)/0.12:1;cut=true;}
   tool.setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(${sc})`);tool.setAttribute('opacity',Math.max(0,op));
@@ -451,11 +462,11 @@ const AREA={front:[372,60,140,300],mid:[245,60,135,260],crown:[90,60,160,320]};
 function focus(pre,s){
  const F=$(pre+'focus'),A=$(pre+'arrow'),FT=$(pre+'focusT');
  FT.innerHTML='';
- if(s.area){const r=AREA[s.area];F.innerHTML='';FT.innerHTML=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="#ffcf33" opacity=".4" stroke="#ffcf33" stroke-width="8" stroke-dasharray="14 8"/>`;A.innerHTML=arrowSVG(s.x0,s.y0,s.x1,s.y1,s.area==='crown'?75:-65);return;}
+ if(s.area){const r=AREA[s.area];F.innerHTML='';FT.innerHTML=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="#ffcf33" fill-opacity=".12" stroke="#ffcf33" stroke-width="8" stroke-dasharray="14 8"/>`;A.innerHTML=arrowSVG(s.x0,s.y0,s.x1,s.y1,s.area==='crown'?75:-65);return;}
  if(s.tool!=='clip'||s.show||s.ear||s.pts||s.nofocus||Math.abs(s.y1-s.y0)<20){F.innerHTML='';A.innerHTML='';return;}
  const top=Math.min(s.y0,s.y1)-12,bot=Math.max(s.y0,s.y1)+14;
  const L=s.local?s.x0-60:90,W=s.local?120:400;
- F.innerHTML=`<rect x="${L}" y="${top}" width="${W}" height="${bot-top}" fill="#ffcf33" opacity=".35" stroke="#ffcf33" stroke-width="6" stroke-dasharray="14 8"/>`;
+ F.innerHTML=`<rect x="${L}" y="${top}" width="${W}" height="${bot-top}" fill="#ffcf33" fill-opacity=".12" stroke="#ffcf33" stroke-width="6" stroke-dasharray="14 8"/>`;
  const ax=s.local?s.x0+(s.x0>300?-80:80):s.x0-75,y0=s.y0,y1=s.y1,d=y1<y0?1:-1;
  A.innerHTML=`<g stroke="#ffcf33" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M${ax} ${y0} L${ax} ${y1+d*6}"/><path d="M${ax-20} ${y1+d*28} L${ax} ${y1} L${ax+20} ${y1+d*28}"/></g>`;
 }
