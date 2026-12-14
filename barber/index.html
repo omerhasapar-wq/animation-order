@@ -92,6 +92,8 @@ section{padding:56px 0}
 .stage svg{width:100%;height:auto;display:block}
 .cap{background:#fff;color:#141a1b;border-radius:20px;padding:12px 16px;margin-top:10px;font-weight:600;font-size:18px;min-height:64px}
 .cap small{display:block;color:var(--red);font-weight:800;font-size:14px}
+.bd{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.bd span{font-size:14px;font-weight:800;border-radius:12px;padding:3px 10px;background:#1d5c5f;color:#fff}.bd .g{background:#ffcf33;color:#141a1b}
+.steps .bd span{font-size:13px}
 .ctrl{display:flex;gap:10px;margin-top:10px}
 .ctrl button{flex:1;min-height:48px;border:0;border-radius:16px;background:var(--yel);color:#141a1b;font-weight:800;font-size:17px}
 .ctrl button:disabled{opacity:.4}
@@ -159,7 +161,7 @@ footer{background:var(--teal);color:#d8ecec;padding:30px 0;font-size:15px}
    <h2 id="dtitle"></h2>
    <p id="ddesc" class="lead" style="margin-bottom:6px"></p>
    <div class="meta" id="dmeta"></div>
-   <div class="box" id="dzones"><h3>המספרים לכל אזור</h3><div class="zones" id="zlist"></div></div>
+   <div class="box" id="dzones"><h3>איזה מסרק בכל אזור (מלמטה למעלה)</h3><div class="zones" id="zlist"></div></div>
    <div class="box"><h3>השלבים</h3><ol class="steps" id="dsteps"></ol></div>
    <div class="box"><h3>טיפים</h3><ul class="ok" id="dtips"></ul></div>
    <div class="box"><h3>טעויות שכדאי להימנע מהן</h3><ul class="bad" id="dbad"></ul></div>
@@ -195,6 +197,7 @@ function head(id){
  <path d="M205 490 C150 455 108 400 108 320 C106 205 170 112 300 110 C430 105 485 190 488 270 C490 290 494 302 500 314 C506 326 500 334 503 344 L532 396 C541 406 532 417 515 415 C508 421 513 429 508 433 C517 439 516 447 506 451 C513 457 510 466 500 469 C495 479 500 490 500 502 C499 527 478 542 448 545 C420 548 397 540 382 524 C330 520 260 515 205 490Z" fill="url(#${u}sk)" stroke="#8a5a40" stroke-width="3"/>
  <g id="${id}side" clip-path="url(#${u}cs)"></g>
  <path d="${SIDE}" fill="url(#${u}st)" opacity=".7"/>
+ <g id="${id}focus" clip-path="url(#${u}cs)"></g>
  <path id="${id}top" d="${TOP}" fill="url(#${u}hr)" stroke="#130c08" stroke-width="3"/>
  <g stroke="#6b4c39" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"><path d="M140 230 C170 160 230 120 300 112"/><path d="M215 240 C250 180 310 145 380 132"/><path d="M320 226 C360 195 410 185 455 195"/><path d="M170 245 C200 175 260 135 330 120"/></g>
  <g id="${id}hl" clip-path="url(#${u}ca)"></g>
@@ -206,7 +209,7 @@ function head(id){
  <ellipse cx="445" cy="420" rx="34" ry="24" fill="#f0a08e" opacity=".25"/>
  <g id="${id}ear"><path d="M300 300 C330 286 360 300 362 340 C364 380 345 410 318 418 C300 422 290 412 294 398 C300 390 312 392 316 384 C326 366 330 345 322 326 C316 314 305 312 300 318Z" fill="#e6ac8a" stroke="#8a5a40" stroke-width="3"/>
  <path d="M312 322 C334 316 346 334 344 356 C342 376 330 392 318 398" fill="none" stroke="#b77a5c" stroke-width="4" stroke-linecap="round"/></g>
- <g id="${id}lines"></g>
+ <g id="${id}lines"></g><g id="${id}arrow"></g>
  <g id="${id}labels" font-family="Rubik" font-weight="800" font-size="26"></g>
  <g id="${id}bits"></g>
  <g id="${id}tool"></g>`;
@@ -243,19 +246,19 @@ const GUIDES=[
   tips:['עוברים על כל מקום כמה פעמים מכמה כיוונים','שיער ארוך? קודם מקצרים קצת במספריים','בסוף מנקים קווים עם מכונת הפיניש'],bad:['להחליף מסרק באמצע בטעות','לשכוח את האזור מאחורי האוזן']},
  {id:'taper',lv:2,tools:['clip','trim'],n:'טייפר',d:'מתקצר רק בקצוות: ליד הפאות ובעורף. נראה נקי ולא קיצוני.',
   zones:[Z(232,440,'4','רוב הצד'),Z(440,470,'2','מעל העורף'),Z(470,500,'1','קצה העורף')],
-  steps:[P('clip',230,480,230,290,'4','כל הצד במספר 4, מלמטה למעלה.'),P('clip',200,500,200,450,'2','מספר 2 רק בפס הנמוך של העורף.'),P('clip',200,500,200,475,'1','מספר 1 רק בקצה הכי תחתון.'),P('clip',440,350,440,315,'2','גם בפאה: מספר 2 רק בתחתית.'),P('trim',230,505,330,525,'','בסוף מנקים את קו העורף עם מכונת הפיניש.',{line:'neck'})],
+  steps:[P('clip',230,490,230,260,'4','עוברים על כל הצד, מלמטה ועד השיער הארוך.'),P('clip',200,500,200,445,'2','רק בעורף: פס נמוך בגובה של שלוש אצבעות.',{flick:1}),P('clip',200,502,200,472,'1','רק הקצה הכי תחתון של העורף, אצבע אחת.',{flick:1}),P('clip',440,352,440,312,'2','גם בפאה ליד הפנים: רק החלק התחתון.',{flick:1}),P('trim',230,505,330,525,'','בסוף מנקים את קו העורף.',{line:'neck'})],
   tips:['הפסים הקצרים צריכים להיות ממש נמוכים','בכל מעבר עושים תנועת גריפה החוצה'],bad:['לעלות עם מספר 1 גבוה מדי, ואז זה כבר פייד']},
  {id:'low',lv:2,tools:['clip','trim'],n:'פייד נמוך',d:'הדירוג מתחיל נמוך, מתחת לאוזן. הכי מתאים להתחלה מבין הפיידים.',
   zones:[Z(232,300,'4','מעל האוזן'),Z(300,380,'3','ליד האוזן'),Z(380,440,'2','מתחת לאוזן'),Z(440,500,'1','הכי למטה')],
-  steps:[P('clip',230,480,230,290,'4','קודם כל הצד במספר 4.'),P('clip',230,480,230,380,'3','מספר 3 עד אמצע האוזן, ומרחיקים בסוף.',{flick:1}),P('clip',230,490,230,430,'2','מספר 2 רק מתחת לאוזן.',{flick:1}),P('clip',230,500,230,460,'1','מספר 1 בפס הכי נמוך.',{flick:1}),P('clip',230,450,230,400,'2','מחליקים את הקו בין 1 ל־2 עם הידית חצי פתוחה.',{flick:1}),P('trim',230,505,330,525,'','מנקים את העורף והאוזן עם הפיניש.',{line:'neck'})],
+  steps:[P('clip',230,490,230,260,'4','עוברים על כל הצד, מלמטה ועד השיער הארוך למעלה.'),P('clip',230,490,230,370,'3','מלמטה עד אמצע האוזן בלבד. בסוף הפס מרחיקים את המכונה.',{flick:1}),P('clip',230,495,230,425,'2','מלמטה עד התנוך, החלק התחתון של האוזן.',{flick:1}),P('clip',230,500,230,460,'1','רק פס קטן בתחתית, בגובה של שתי אצבעות.',{flick:1}),P('clip',230,470,230,415,'2','רואים קו בין 1 ל־2? עוברים רק עליו, עם הידית סגורה, ומרחיקים החוצה.',{flick:1}),P('trim',230,505,330,525,'','בסוף מנקים את קו העורף ומסביב לאוזן.',{line:'neck'})],
   tips:['כל מספר עולה קצת פחות גבוה מהמספר שלפניו','בין המספרים משאירים קו רך, לא חד','מסתכלים מהצד ומאחור במראה'],bad:['להתחיל ישר עם מספר 1','לעשות את כל הפסים באותו גובה']},
  {id:'mid',lv:2,tools:['clip','trim'],n:'פייד בינוני',d:'הדירוג מתחיל באמצע הצד, בערך בגובה הרקה.',
   zones:[Z(232,270,'4','למעלה'),Z(270,310,'3','גובה הרקה'),Z(310,370,'2','ליד האוזן'),Z(370,500,'1','מתחת לאוזן')],
-  steps:[P('clip',230,480,230,290,'4','כל הצד במספר 4.'),P('clip',230,480,230,300,'3','מספר 3 עד גובה הרקה.',{flick:1}),P('clip',230,480,230,330,'2','מספר 2 עד אמצע האוזן.',{flick:1}),P('clip',230,500,230,380,'1','מספר 1 מתחת לאוזן.',{flick:1}),P('clip',230,390,230,350,'1.5','מחליקים את המעבר בין האזורים.',{flick:1}),P('trim',300,300,320,420,'','מסביב לאוזן ובעורף עם הפיניש.',{line:'ear'})],
+  steps:[P('clip',230,490,230,260,'4','עוברים על כל הצד, מלמטה ועד השיער הארוך.'),P('clip',230,490,230,280,'3','מלמטה עד הרקה, קצת מעל האוזן.',{flick:1}),P('clip',230,495,230,320,'2','מלמטה עד הקצה העליון של האוזן.',{flick:1}),P('clip',230,500,230,375,'1','מלמטה עד אמצע האוזן.',{flick:1}),P('clip',230,395,230,345,'1.5','רואים קו? עוברים רק עליו עם מסרק 1.5, ומרחיקים החוצה.',{flick:1}),P('trim',300,300,320,420,'','בסוף מנקים מסביב לאוזן ובעורף.',{line:'ear'})],
   tips:['שומרים על אותו גובה בשני הצדדים','בעורף הקווים מתעגלים קצת למטה'],bad:['קו ישר וחד בין מספרים']},
  {id:'high',lv:3,tools:['clip','trim'],n:'פייד גבוה',d:'הדירוג עולה גבוה, כמעט עד השיער הארוך. נראה חזק, אבל קשה יותר.',
   zones:[Z(232,255,'3','פס עליון'),Z(255,290,'2','גבוה'),Z(290,500,'1','רוב הצד')],
-  steps:[P('clip',230,480,230,290,'3','קודם כל הצד במספר 3.'),P('clip',230,480,230,262,'2','מספר 2 עד קרוב לשיער הארוך.',{flick:1}),P('clip',230,500,230,300,'1','מספר 1 על רוב הצד.',{flick:1}),P('clip',230,300,230,265,'1.5','מחליקים את הפס העליון.',{flick:1}),P('trim',440,250,460,330,'','מנקים את הפאות עם הפיניש.',{line:'side'})],
+  steps:[P('clip',230,490,230,250,'3','עוברים על כל הצד, מלמטה ועד השיער הארוך.'),P('clip',230,495,230,262,'2','מלמטה עד ממש מתחת לשיער הארוך.',{flick:1}),P('clip',230,500,230,295,'1','מלמטה עד קצת מעל האוזן.',{flick:1}),P('clip',230,305,230,262,'1.5','רואים קו למעלה? עוברים רק עליו עם 1.5, ומרחיקים החוצה.',{flick:1}),P('trim',440,250,460,330,'','בסוף מנקים את הפאות.',{line:'side'})],
   tips:['כדאי לתרגל קודם פייד נמוך','מסתכלים הרבה במראה משני הצדדים'],bad:['לעלות עם מספר 1 לתוך השיער הארוך']},
  {id:'lever',lv:2,tools:['clip'],n:'מעברים עם הידית',d:'הידית בצד המכונה משנה את האורך קצת. ככה מעלימים קווים בין מספרים.',
   zones:[Z(232,330,'2','מספר 2'),Z(330,400,'1.5','2 עם ידית פתוחה'),Z(400,500,'1','מספר 1')],
@@ -368,9 +371,23 @@ let cur=null,si=0;
 function setStep(i){
  si=i;const s=cur.steps[i];
  det.set(s);drawLine('det',s.line||cur.line);
- $('dcap').innerHTML=`<small>שלב ${i+1} מתוך ${cur.steps.length}</small>${s.txt}`;
+ $('dcap').innerHTML=`<small>שלב ${i+1} מתוך ${cur.steps.length}</small>${badges(s)}${s.txt}`;
+ focus('det',s);
  [...$('dsteps').children].forEach((li,j)=>li.classList.toggle('on',j===i));
  $('prev').disabled=i===0;$('next').textContent=i===cur.steps.length-1?'מההתחלה ↺':'השלב הבא ←';
+}
+function badges(s){
+ const t=TN[s.tool];
+ const g=s.tool==='clip'?(s.num?`<span class="g">מסרק ${s.num}</span>`:''):(s.tool==='trim'?'<span class="g">בלי מסרק</span>':'');
+ return `<div class="bd"><span>${t}</span>${g}</div>`;
+}
+function focus(pre,s){
+ const F=$(pre+'focus'),A=$(pre+'arrow');
+ if(s.tool!=='clip'||s.show||s.ear||Math.abs(s.y1-s.y0)<20){F.innerHTML='';A.innerHTML='';return;}
+ const top=Math.min(s.y0,s.y1)-12,bot=Math.max(s.y0,s.y1)+14;
+ F.innerHTML=`<rect x="90" y="${top}" width="400" height="${bot-top}" fill="#ffcf33" opacity=".32"/><line x1="90" y1="${top}" x2="490" y2="${top}" stroke="#ffcf33" stroke-width="6" stroke-dasharray="14 8"/><line x1="90" y1="${bot}" x2="490" y2="${bot}" stroke="#ffcf33" stroke-width="6" stroke-dasharray="14 8"/>`;
+ const ax=s.x0-75,y0=s.y0,y1=s.y1,d=y1<y0?1:-1;
+ A.innerHTML=`<g stroke="#ffcf33" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M${ax} ${y0} L${ax} ${y1+d*6}"/><path d="M${ax-20} ${y1+d*28} L${ax} ${y1} L${ax+20} ${y1+d*28}"/></g>`;
 }
 function openGuide(id){
  cur=GUIDES.find(g=>g.id===id);if(!cur)return;
@@ -379,8 +396,8 @@ function openGuide(id){
  $('dtitle').textContent=cur.n;$('ddesc').textContent=cur.d;
  $('dmeta').innerHTML=`<span class="lv${cur.lv}">${LV[cur.lv]}</span>`+cur.tools.map(t=>`<span>${TN[t]}</span>`).join('');
  $('dzones').style.display=cur.zones.length?'':'none';
- $('zlist').innerHTML=cur.zones.slice().reverse().map(z=>`<div class="zone"><i style="background:${SHADE[z.n]}"></i><b>מספר ${z.n}</b><span>· ${z.txt}</span></div>`).join('');
- $('dsteps').innerHTML=cur.steps.map((s,i)=>`<li data-i="${i}">${s.txt}</li>`).join('');
+ $('zlist').innerHTML=cur.zones.slice().reverse().map(z=>`<div class="zone"><i style="background:${SHADE[z.n]}"></i><b>מסרק ${z.n}</b><span>· ${z.txt}</span></div>`).join('');
+ $('dsteps').innerHTML=cur.steps.map((s,i)=>`<li data-i="${i}"><div>${badges(s)}${s.txt}</div></li>`).join('');
  $('dtips').innerHTML=cur.tips.map(x=>`<li>${x}</li>`).join('');
  $('dbad').innerHTML=cur.bad.map(x=>`<li>${x}</li>`).join('');
  $('detail').classList.add('open');setStep(0);
