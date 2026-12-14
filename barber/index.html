@@ -189,6 +189,7 @@ function head(id){
  <linearGradient id="${u}hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5562"/><stop offset="1" stop-color="#3a3640"/></linearGradient>
  <pattern id="${u}st" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#2a1c14" opacity=".5"/><circle cx="5.5" cy="5" r=".9" fill="#2a1c14" opacity=".4"/></pattern>
  <clipPath id="${u}cs"><path d="${SIDE}"/></clipPath>
+ <clipPath id="${u}ct"><path d="${TOP}"/></clipPath>
  <clipPath id="${u}ca"><path d="${SIDE}"/><path d="${TOP}"/></clipPath>
  <linearGradient id="${u}me" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1b1f"/><stop offset=".45" stop-color="#5a5a64"/><stop offset="1" stop-color="#151518"/></linearGradient>
  <linearGradient id="${u}bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e939b"/><stop offset=".5" stop-color="#eef0f3"/><stop offset="1" stop-color="#7c8189"/></linearGradient>
@@ -202,6 +203,7 @@ function head(id){
  <path id="${id}top" d="${TOP}" fill="url(#${u}hr)" stroke="#130c08" stroke-width="3"/>
  <g stroke="#6b4c39" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"><path d="M140 230 C170 160 230 120 300 112"/><path d="M215 240 C250 180 310 145 380 132"/><path d="M320 226 C360 195 410 185 455 195"/><path d="M170 245 C200 175 260 135 330 120"/></g>
  <g id="${id}hl" clip-path="url(#${u}ca)"></g>
+ <g id="${id}focusT" clip-path="url(#${u}ct)"></g>
  <path d="M452 330 C462 320 478 318 490 326 C480 338 464 340 452 330Z" fill="#fff" stroke="#5a3a2a" stroke-width="2.5"/>
  <circle cx="477" cy="328" r="7" fill="#3b2416"/><circle cx="479" cy="326" r="2" fill="#fff"/>
  <path d="M450 328 C462 316 480 314 494 322" fill="none" stroke="#2a1a10" stroke-width="4" stroke-linecap="round"/>
@@ -253,10 +255,11 @@ const GUIDES=[
  {id:'buzz',lv:1,tools:['clip'],n:'באז קאט',d:'כל הראש באותו אורך. התספורת הכי קלה שיש.',
   zones:[Z(80,500,'3','כל הראש')],all:1,
   steps:[P('clip',560,560,300,330,'3','בוחרים מסרק אחד לכל הראש, למשל 3. לא מחליפים אותו עד הסוף.',{show:1}),
-   P('clip',230,490,230,262,'3','עוברים פעם אחת על כל הראש. מתחילים בצד: מלמטה למעלה.'),
-   P('clip',300,250,320,125,'3','ממשיכים באותו מעבר לחלק העליון, נגד הכיוון של השיער.',{nofocus:1}),
-   P('clip',462,250,362,128,'3','מקדימה: מהמצח אחורה.',{nofocus:1}),
-   P('clip',165,470,150,300,'3','מאחורה: בעורף מלמטה למעלה.',{local:1}),
+   P('clip',230,490,230,262,'3','הצד: מלמטה למעלה, עד שמגיעים לחלק העליון של הראש.'),
+   P('clip',462,262,385,135,'3','למעלה מקדימה: מתחילים בקו השיער ליד המצח ומעבירים אחורה.',{area:'front'}),
+   P('clip',400,150,262,138,'3','למעלה באמצע: ממשיכים מקדימה אחורה, על כל החלק העליון.',{area:'mid'}),
+   P('clip',150,300,215,150,'3','למעלה מאחורה (הכתר): מלמטה למעלה, כי שם השיער גדל בסיבוב.',{area:'crown'}),
+   P('clip',165,470,150,300,'3','העורף: מלמטה למעלה.',{local:1}),
    P('clip',0,0,0,0,'3','מסביב לאוזן: מקפלים אותה ועוברים לאט.',{pts:EAR,ear:1})],
   tips:['השלבים הם רק הסדר שעוברים על הראש, כדי לא לפספס מקום','באז 3 ואז שוב 3 לא מקצר כלום. רוצים קצר יותר? מורידים ל־2','עוברים על כל מקום כמה פעמים מכמה כיוונים'],bad:['להחליף מסרק באמצע בטעות','לשכוח את האזור מאחורי האוזן']},
  {id:'taper',lv:2,tools:['clip','trim'],n:'טייפר',d:'מתקצר רק בקצוות: ליד הפאות ובעורף. נראה נקי ולא קיצוני.',
@@ -406,6 +409,7 @@ function makeAnim(svg,pre){
   else if(st.pts){const e=ease(k/0.75);const p=along(st.pts,e);x=p[0];y=p[1];rot=st.face?Math.atan2(y-st.face[1],x-st.face[0])*180/Math.PI+90:0;op=k>0.88?1-(k-0.88)/0.12:1;cut=true;}
   else{const e=ease(k/0.7);x=st.x0+(st.x1-st.x0)*e;y=st.y0+(st.y1-st.y0)*e;
    if(st.tool==='trim'){rot=Math.abs(st.x1-st.x0)<15?(st.y1>st.y0?180:0):Math.atan2(st.y1-st.y0,st.x1-st.x0)*180/Math.PI-90;}
+   if(st.area)rot=Math.atan2(st.y1-st.y0,st.x1-st.x0)*180/Math.PI+90;
    if(st.flick&&k>0.62){const f=ease((k-0.62)/0.26);x-=45*f;y-=25*f;rot=-35*f;}
    op=k>0.88?1-(k-0.88)/0.12:1;cut=true;}
   tool.setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(${sc})`);tool.setAttribute('opacity',Math.max(0,op));
@@ -441,8 +445,13 @@ function badges(s){
  const l=s.lever?`<span class="g">ידית ${s.lever}</span>`:'';
  return `<div class="bd"><span>${t}</span>${g}${l}</div>`;
 }
+function arrowSVG(x0,y0,x1,y1,off){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy*off,ny=ux*off;const a=[x0+nx,y0+ny],b=[x1+nx,y1+ny];const h1=[b[0]-ux*28-uy*20,b[1]-uy*28+ux*20],h2=[b[0]-ux*28+uy*20,b[1]-uy*28-ux*20];
+ return `<g stroke="#ffcf33" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}"/><path d="M${h1[0]} ${h1[1]} L${b[0]} ${b[1]} L${h2[0]} ${h2[1]}"/></g>`;}
+const AREA={front:[372,60,140,300],mid:[245,60,135,260],crown:[90,60,160,320]};
 function focus(pre,s){
- const F=$(pre+'focus'),A=$(pre+'arrow');
+ const F=$(pre+'focus'),A=$(pre+'arrow'),FT=$(pre+'focusT');
+ FT.innerHTML='';
+ if(s.area){const r=AREA[s.area];F.innerHTML='';FT.innerHTML=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="#ffcf33" opacity=".4" stroke="#ffcf33" stroke-width="8" stroke-dasharray="14 8"/>`;A.innerHTML=arrowSVG(s.x0,s.y0,s.x1,s.y1,s.area==='crown'?75:-65);return;}
  if(s.tool!=='clip'||s.show||s.ear||s.pts||s.nofocus||Math.abs(s.y1-s.y0)<20){F.innerHTML='';A.innerHTML='';return;}
  const top=Math.min(s.y0,s.y1)-12,bot=Math.max(s.y0,s.y1)+14;
  const L=s.local?s.x0-60:90,W=s.local?120:400;
