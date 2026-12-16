@@ -172,12 +172,23 @@ details.box .legend{margin:12px 0 0}
 .flick .fk{animation:fk 2.2s ease-in-out infinite;offset-path:path('M60 100 V45 Q60 15 95 10');offset-rotate:0deg}
 @keyframes fk{0%{offset-distance:0%;opacity:0}10%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.flick .fk{animation:none;offset-distance:60%}}
+
+.tlegend{display:flex;justify-content:space-between;color:var(--soft);font-weight:600;font-size:15px;margin-bottom:8px}
+.tgrp{margin:20px 0 8px;font-size:20px}
+.trow{width:100%;display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:8px;color:var(--ink)}
+.trow:hover{border-color:var(--teal)}
+.trow b{font-size:17px}.trow small{display:block;color:var(--soft);font-size:13px}
+.tbars{display:flex;flex-wrap:wrap;gap:4px}
+.tb{display:flex;flex-direction:column;justify-content:center;min-width:64px;flex:1;border-radius:10px;padding:5px 8px;font-size:13px;line-height:1.25}
+.tb b{font-size:16px}
+.tb.top{background:repeating-linear-gradient(45deg,var(--teal2) 0 6px,transparent 6px 12px);border:2px dashed var(--line);color:var(--ink)}
+@media(max-width:600px){.trow{grid-template-columns:1fr}}
 footer{background:var(--teal);color:#d8ecec;padding:30px 0;font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><div class="pole"></div><b>המדריכים של בר</b><a href="#tools">הכלים</a><a href="#guards">מסרקים</a><a href="#fade">דירוג וידית</a><a href="#start">מאיפה מתחילים</a><a href="#guides">תספורות</a></div></nav>
+<nav><div class="wrap"><div class="pole"></div><b>המדריכים של בר</b><a href="#tools">הכלים</a><a href="#guards">מסרקים</a><a href="#fade">דירוג וידית</a><a href="#table">טבלת דירוג</a><a href="#start">מאיפה מתחילים</a><a href="#guides">תספורות</a></div></nav>
 
 <header class="hero"><div class="wrap">
  <div>
@@ -242,6 +253,13 @@ footer{background:var(--teal);color:#d8ecec;padding:30px 0;font-size:15px}
   <div><span>5</span><b>לאט, ומסתכלים במראה</b>תמיד אפשר לקצר עוד. להאריך אי אפשר.</div>
  </div>
  <a class="go" href="#lever" style="margin-top:22px">לתרגל: המדריך "מעברים עם הידית" ←</a>
+</div></section>
+
+<section id="table"><div class="wrap">
+ <h2>הדירוג של כל התספורות</h2>
+ <p class="lead">כל תספורת בשורה אחת: איזה מסרק בכל גובה, מלמטה למעלה. לוחצים על שורה כדי לפתוח את המדריך.</p>
+ <div class="tlegend"><span>קוראים מימין לשמאל: מלמטה (הכי קצר) ← עד למעלה (הכי ארוך)</span></div>
+ <div id="gtable"></div>
 </div></section>
 
 <section id="start" class="startS"><div class="wrap">
@@ -755,13 +773,29 @@ function drawProgress(pre,g,i){
  $(pre+'side').innerHTML=`<rect x="60" y="150" width="480" height="520" fill="#2e1f17"/>`+side;
  const T=$(pre+'top');T.setAttribute('fill',T.dataset.f);D.innerHTML=top;
 }
+GUIDES.push({id:'gradeall',lv:1,cat:'fade',tools:['clip','trim'],n:'מדריך דירוג מלא',d:'השיטה לכל פייד: איך בונים את הפסים אחד אחד, ואיך מעלימים את הקווים ביניהם.',
+  zones:[Z(232,300,'4','למעלה בצד'),Z(300,350,'3','מעל האוזן'),Z(350,410,'2','ליד האוזן'),Z(410,470,'1','מתחת לאוזן'),Z(470,500,'0.5','הכי למטה')],
+  steps:[P('clip',560,560,300,330,'4','מכינים מסרקים 4, 3, 2, 1, 0.5. תמיד מתחילים מהמסרק הארוך.',{show:1}),
+   SIDEUP('4','מסרק 4: כל הצד, מלמטה למעלה. זה הבסיס.'),
+   P('clip',230,500,230,415,'1','מסרק 1: פס ישר למטה, בגובה של שתי אצבעות. הפס הזה קובע איפה הפייד מתחיל.'),
+   P('clip',230,470,230,355,'2','מסרק 2: מתחילים קצת בתוך הפס של 1, ועולים עוד שתי אצבעות. בסוף מרחיקים החוצה.',{flick:1}),
+   P('clip',230,410,230,305,'3','מסרק 3: שוב, קצת בתוך הפס הקודם ועולים עוד. עכשיו יש 4 פסים.',{flick:1}),
+   P('clip',230,330,230,290,'3','עכשיו מעלימים קווים. מסרק 3, ידית פתוחה: רק על הקו בין 3 ל־4.',{flick:1,local:1,lever:'פתוחה'}),
+   P('clip',230,380,230,340,'2','מסרק 2, ידית פתוחה: רק על הקו בין 2 ל־3.',{flick:1,local:1,lever:'פתוחה'}),
+   P('clip',230,440,230,400,'1','מסרק 1, ידית פתוחה: רק על הקו בין 1 ל־2.',{flick:1,local:1,lever:'פתוחה'}),
+   P('clip',230,502,230,474,'0.5','מסרק 0.5, ידית סגורה: רק הקצה הכי תחתון.',{flick:1,local:1}),
+   P('none',0,0,0,0,'','מסתכלים במראה. רואים קו כהה? חוזרים רק עליו, עם המסרק הקצר והידית פתוחה.',{idle:1,nofocus:1}),
+   P('trim',0,0,0,0,'','מכונת פיניש: מנקים את קו העורף.',{pts:NECK,line:'neck',face:[280,720]}),
+   P('none',0,0,0,0,'','עכשיו הצד השני, באותו סדר. בודקים שהפסים באותו גובה בשני הצדדים.',{idle:1,nofocus:1})],
+  tips:['כל מסרק מתחיל קצת בתוך הפס של המסרק הקודם','פס אחד = בערך שתי אצבעות','בסוף כל מעבר מרחיקים את המכונה החוצה','קו כהה = עוברים עליו עם המסרק הקצר והידית פתוחה','ככה עושים כל פייד. רק הגובה של הפסים משתנה'],
+  bad:['להתחיל מהמסרק הקצר','לעלות עם כל המסרקים לאותו גובה','לשכוח לפתוח או לסגור את הידית']});
 GUIDES.forEach(g=>{if(g.cat==='fade')g.steps.forEach(st=>{if(st.tool==='clip'&&!st.lever&&!st.show)st.lever='סגורה';});});
 GUIDES.forEach(g=>{if(g.cat==='finish'||g.cat==='care')return;g.grow=1;
  g.steps.unshift(P('none',0,0,0,0,'','הלקוח מגיע עם שיער ארוך ומלא. עכשיו מתחילים, ובכל שלב רואים איך השיער מתקצר.',{intro:1,idle:1,nofocus:1}));
  g.steps.push(P('none',0,0,0,0,'','סיימנו! ככה התספורת נראית בסוף.',{result:1,idle:1,nofocus:1}));});
 const FILTERS=[['all','הכל'],['lv1','למתחילים'],['trend','באופנה 🔥'],['fade','פיידים'],['short','קצרים לכל הראש'],['classic','קלאסיות'],['scissors','מספריים'],['finish','קווים עם פיניש'],['care','שמירה על המכונות']];
 const CATN={trend:'הכי באופנה עכשיו',fade:'פיידים ודירוג',short:'קצרים לכל הראש',classic:'תספורות קלאסיות',scissors:'עבודה עם מספריים',finish:'קווים עם מכונת פיניש',care:'שמירה על המכונות'};
-const PATH=[['sides','סידור הצדדים','מכירים את המכונה'],['buzz','באז קאט','כל הראש, מסרק אחד'],['taper','טייפר','דירוג קטן בקצוות'],['low','פייד נמוך','הפייד הראשון'],['mid','פייד בינוני','פייד קצת יותר גבוה'],['neck','קו עורף','סיום נקי']];
+const PATH=[['sides','סידור הצדדים','מכירים את המכונה'],['buzz','באז קאט','כל הראש, מסרק אחד'],['gradeall','מדריך דירוג מלא','השיטה לכל פייד'],['taper','טייפר','דירוג קטן בקצוות'],['low','פייד נמוך','הפייד הראשון'],['mid','פייד בינוני','פייד קצת יותר גבוה'],['neck','קו עורף','סיום נקי']];
 let q='';
 let filter='all';
 $('chips').innerHTML=FILTERS.map(f=>`<button class="chip" data-f="${f[0]}">${f[1]}</button>`).join('');
@@ -789,6 +823,15 @@ function renderList(){
  $('glist').querySelectorAll('svg[data-g]').forEach(s=>{const g=GUIDES.find(x=>x.id===s.dataset.g);const pre='c'+g.id;s.innerHTML=head(pre);drawZones(pre,g);drawLine(pre,g.line);});
 }
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){filter=c.dataset.f;renderList();}});
+(function(){
+ const lum=c=>{const n=parseInt(c.slice(1),16);return ((n>>16)*299+((n>>8&255)*587)+((n&255)*114))/1000;};
+ const row=g=>{const z=g.zones.slice().reverse();const bars=z.map(x=>{const c=SHADE[x.sh||x.n]||'#5d4535';const fg=lum(c)>140?'#141a1b':'#fff';return `<span class="tb" style="background:${c};color:${fg}"><b>${x.n==='0'?'בלי':x.n}${x.lv?' '+x.lv:''}</b>${x.txt||''}</span>`;}).join('');
+  const top=g.all?'':g.topShade?`<span class="tb top"><b>למעלה ${g.topShade}</b>${g.tools.includes('sc')?'ומספריים':''}</span>`:g.tools.includes('sc')?'<span class="tb top"><b>למעלה</b>מספריים</span>':'<span class="tb top"><b>למעלה</b>לא נוגעים</span>';
+  return `<button class="trow" data-id="${g.id}"><span><b>${g.n}</b><small>${LV[g.lv]}</small></span><span class="tbars">${bars}${top}</span></button>`;};
+ const list=GUIDES.filter(g=>g.zones&&g.zones.length&&g.cat!=='care'&&g.cat!=='finish'&&g.cat!=='scissors');
+ $('gtable').innerHTML=Object.keys(CATN).filter(c=>list.some(g=>g.cat===c)).map(c=>`<h3 class="tgrp">${CATN[c]}</h3>`+list.filter(g=>g.cat===c).sort((a,b)=>a.lv-b.lv).map(row).join('')).join('');
+ $('gtable').addEventListener('click',e=>{const b=e.target.closest('.trow');if(b)openGuide(b.dataset.id);});
+})();
 $('q').addEventListener('input',e=>{q=e.target.value;renderList();});
 $('path').innerHTML=PATH.map(p=>`<li><button data-id="${p[0]}"><span><b>${p[1]}</b><small>${p[2]}</small></span></button></li>`).join('');
 $('path').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openGuide(b.dataset.id);});
@@ -862,7 +905,7 @@ function setStep(i){
  $('prev').disabled=i===0;$('next').textContent=i===cur.steps.length-1?'מההתחלה ↺':'השלב הבא ←';
 }
 function badges(s){
- if(s.tool==='none')return `<div class="bd"><span>${s.intro?'לפני שמתחילים':'התוצאה'}</span></div>`;
+ if(s.tool==='none')return `<div class="bd"><span>${s.intro?'לפני שמתחילים':s.result?'התוצאה':'בודקים'}</span></div>`;
  const t=TN[s.tool];
  const g=s.tool==='clip'?(s.num==='0'?'<span class="g">בלי מסרק</span>':s.num?`<span class="g">מסרק ${s.num}</span>`:''):(s.tool==='trim'?'<span class="g">בלי מסרק</span>':'');
  const l=s.lever?`<span class="g">ידית ${s.lever} · ${s.lever==='סגורה'?'0 קליקים':s.lever==='חצי'?'חצי מהקליקים':'כל הקליקים'}</span>`:'';
@@ -889,7 +932,7 @@ function openGuide(id){
  $('dtitle').textContent=cur.n;$('ddesc').textContent=cur.d;
  $('dmeta').innerHTML=`<span class="lv${cur.lv}">${LV[cur.lv]}</span>`+cur.tools.map(t=>`<span>${TN[t]}</span>`).join('');
  $('dzones').style.display=cur.zones.length?'':'none';
- $('dnote').style.display=['low','mid','high','taper','shadow','drop','temple'].includes(cur.id)?'':'none';
+ $('dnote').style.display=['low','mid','high','taper','shadow','drop','temple','gradeall','skin'].includes(cur.id)?'':'none';
  $('zlist').innerHTML=cur.zones.slice().reverse().map(z=>`<div class="zone"><i style="background:${SHADE[z.sh||z.n]}"></i><b>מסרק ${z.n}${z.lv?', '+z.lv:''}</b><span>· ${z.txt}</span></div>`).join('');
  $('dsteps').innerHTML=cur.steps.map((s,i)=>`<li data-i="${i}"><div>${badges(s)}${s.txt}</div></li>`).join('');
  $('dtips').innerHTML=cur.tips.map(x=>`<li>${x}</li>`).join('');
